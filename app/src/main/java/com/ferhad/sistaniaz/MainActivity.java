@@ -52,7 +52,7 @@ public class MainActivity extends Activity {
     @Override
     public void onBackPressed() {
         if (webView != null) {
-            webView.evaluateJavascript("window.__urwaBack ? window.__urwaBack() : false", value -> {
+            webView.evaluateJavascript("(window.appGoBack ? window.appGoBack() : (window.__urwaBack ? window.__urwaBack() : false))", value -> {
                 if (!"true".equals(value)) {
                     runOnUiThread(() -> {
                         if (webView != null && webView.canGoBack()) {
