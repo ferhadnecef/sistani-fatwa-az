@@ -1,0 +1,2767 @@
+<!DOCTYPE html>
+<html lang="az" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Fətva kitabları">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7">
+<title>Fətva kitabları — Seyid Əli Hüseyni Sistani</title>
+<style>
+:root{
+  color-scheme:light;
+  --reader-size:19px;
+  --reader-lh:1.9;
+  --reader-width:min(46rem,94%);
+  --reader-px:.75rem;
+  --reader-font:"Noto Sans","Roboto","DejaVu Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --reader-align:left;
+  --bg:#fbfaf7;--fg:#1c1b18;--mut:#68645b;--ac:#1b5e4b;--ac-soft:rgba(27,94,75,.11);
+  --gold:#b08124;--line:#e2ddd1;--surface:#f2eee4;--card:#ffffff;
+  --shadow:0 8px 26px rgba(25,35,30,.12);
+}
+html[data-theme="sepia"]{
+  --bg:#f4ecd8;--fg:#35291c;--mut:#6d5943;--ac:#7a4b1e;--ac-soft:rgba(122,75,30,.12);
+  --gold:#9e6f21;--line:#ddd0b4;--surface:#ebe0c7;--card:#faf4e6;
+  --shadow:0 8px 26px rgba(53,41,28,.14);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#131618;--fg:#e6e8ea;--mut:#9aa2a9;--ac:#52b79c;--ac-soft:rgba(82,183,156,.15);
+  --gold:#d4af37;--line:#2a3136;--surface:#1b2024;--card:#171c1f;
+  --shadow:0 10px 30px rgba(0,0,0,.5);
+}
+html[data-theme="amoled"]{
+  color-scheme:dark;
+  --bg:#000000;--fg:#eceef0;--mut:#8e969d;--ac:#52b79c;--ac-soft:rgba(82,183,156,.15);
+  --gold:#d4af37;--line:#22282d;--surface:#0c0f12;--card:#050708;
+  --shadow:0 10px 30px rgba(0,0,0,.75);
+}
+html[data-theme="glass"]{
+  color-scheme:dark;
+  --bg:#000000;--fg:#f5f5f7;--mut:#8e8e93;--ac:#34d399;--ac-soft:rgba(255,255,255,.11);
+  --gold:#e5c158;--line:rgba(255,255,255,.13);--surface:rgba(255,255,255,.08);--card:rgba(24,24,27,.72);
+  --shadow:0 14px 36px rgba(0,0,0,.74);
+}
+html[data-theme="glass"] body{background:#000000}
+html[data-theme="glass"] .appbar{
+  background:rgba(16,16,18,.74);
+  -webkit-backdrop-filter:blur(32px) saturate(160%);
+  backdrop-filter:blur(32px) saturate(160%);
+  border-bottom:1px solid rgba(255,255,255,.11);
+}
+html[data-theme="glass"] .icon-btn{
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:50%;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20);
+}
+html[data-theme="glass"] .icon-btn.active{
+  background:rgba(255,255,255,.19);border-color:rgba(255,255,255,.26);color:var(--ac);
+}
+html[data-theme="glass"] .drawer,
+html[data-theme="glass"] .settings-drawer,
+html[data-theme="glass"] .sel-copy-bar,
+html[data-theme="glass"] #toast{
+  background:rgba(28,28,32,.74);
+  -webkit-backdrop-filter:blur(34px) saturate(160%);
+  backdrop-filter:blur(34px) saturate(160%);
+  border-color:rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 14px 36px rgba(0,0,0,.75);
+}
+html[data-theme="glass"] .sheet{
+  background:#000000;
+}
+html[data-theme="glass"] #toast{color:var(--fg)}
+html[data-theme="glass"] .book-card,
+html[data-theme="glass"] .masala-card,
+html[data-theme="glass"] .reader-head,
+html[data-theme="glass"] .resume-card,
+html[data-theme="glass"] .saved-item,
+html[data-theme="glass"] .fn-box,
+html[data-theme="glass"] .sec-nav-btn{
+  background:rgba(20,20,23,.82);
+  border-color:rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.11);
+}
+html[data-theme="glass"] .lib-tabs,
+html[data-theme="glass"] .seg-group{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px;gap:2px;
+}
+html[data-theme="glass"] .lib-tab,
+html[data-theme="glass"] .seg-group .seg-btn{
+  background:transparent;border:none;border-radius:999px;color:var(--mut);
+}
+html[data-theme="glass"] .lib-tab.active,
+html[data-theme="glass"] .seg-group .seg-btn.active,
+html[data-theme="glass"] .sel-copy-btn.primary{
+  background:rgba(255,255,255,.19);border:1px solid rgba(255,255,255,.22);border-radius:999px;color:#ffffff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30);
+}
+html[data-theme="glass"] .resume-btn{
+  background:rgba(34,197,94,.90);color:#ffffff;border-radius:999px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32);
+}
+html[data-theme="glass"] .drawer-filter input,
+html[data-theme="glass"] #searchInput{
+  background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);border-radius:999px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+}
+html[data-theme="glass"] .appbar-start,
+html[data-theme="glass"] .appbar-end{
+  gap:.35rem;
+}
+html[data-theme="glass"] .act-chip,
+html[data-theme="glass"] .p-tool-btn{
+  border-radius:999px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+}
+html[data-theme="glass"] .pin-btn{
+  border-radius:50%;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+}
+html[data-theme="glass"] .act-chip.active,
+html[data-theme="glass"] .p-tool-btn.active,
+html[data-theme="glass"] .pin-btn.active{
+  background:rgba(255,255,255,.19);border-color:rgba(255,255,255,.26);color:var(--ac);
+}
+html[data-theme="glass"] .to-top{
+  background:rgba(34,34,38,.74);
+  -webkit-backdrop-filter:blur(28px) saturate(150%);
+  backdrop-filter:blur(28px) saturate(150%);
+  border-color:rgba(255,255,255,.18);color:#f5f5f7;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 8px 24px rgba(0,0,0,.70);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]){
+    color-scheme:dark;
+    --bg:#131618;--fg:#e6e8ea;--mut:#9aa2a9;--ac:#52b79c;--ac-soft:rgba(82,183,156,.15);
+    --gold:#d4af37;--line:#2a3136;--surface:#1b2024;--card:#171c1f;
+    --shadow:0 10px 30px rgba(0,0,0,.5);
+  }
+}
+html[data-font="system"]{--reader-font:"Noto Sans","Roboto","DejaVu Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+html[data-font="serif"]{--reader-font:"Georgia","Noto Serif","Times New Roman",serif}
+html[data-font="sans"]{--reader-font:"Noto Sans","Roboto","DejaVu Sans","Helvetica Neue",Arial,sans-serif}
+html[data-width="narrow"]{--reader-width:min(36rem,80%);--reader-px:1.15rem}
+html[data-width="normal"]{--reader-width:min(46rem,94%);--reader-px:.75rem}
+html[data-width="wide"]{--reader-width:100%;--reader-px:.35rem}
+html[data-align="left"]{--reader-align:left}
+html[data-align="justify"]{--reader-align:justify}
+html[data-align="justify"] .reader-body p,html[data-align="justify"] .fn-entry{hyphens:manual;-webkit-hyphens:manual;text-justify:inter-word}
+html[data-align="left"] .reader-body p,html[data-align="left"] .fn-entry{hyphens:none;-webkit-hyphens:none}
+html.reduce-motion *,html.reduce-motion *::before,html.reduce-motion *::after{
+  transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important;
+}
+
+*{box-sizing:border-box}
+button,a{touch-action:manipulation}
+button,input[type="search"]{-webkit-appearance:none;appearance:none}
+input[type="search"]::-webkit-search-cancel-button,input[type="search"]::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:var(--reader-font);line-height:var(--reader-lh);
+  padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));
+  transition:background .2s ease,color .2s ease;
+}
+body.modal-lock{overflow:hidden}
+::selection{background:var(--ac);color:#fff}
+
+#progressBar{
+  position:fixed;top:0;left:0;height:3px;width:0%;z-index:120;
+  background:linear-gradient(270deg,var(--ac),var(--gold));
+  transition:width .1s linear;pointer-events:none;
+}
+
+/* Top App Bar */
+.appbar{
+  position:sticky;top:0;z-index:70;
+  display:flex;align-items:center;justify-content:space-between;gap:.25rem;
+  padding:calc(.35rem + env(safe-area-inset-top,0px)) calc(.4rem + env(safe-area-inset-right,0px)) .35rem calc(.4rem + env(safe-area-inset-left,0px));
+  background:var(--card);border-bottom:1px solid var(--line);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+.appbar-start,.appbar-end{display:flex;align-items:center;gap:.1rem;flex-shrink:0}
+.appbar-mid{flex:1;min-width:0;display:flex;align-items:center;justify-content:center}
+.title-pill{
+  appearance:none;border:0;background:transparent;color:var(--fg);
+  font:700 1.02rem/1.25 var(--reader-font);
+  padding:.42rem .6rem;border-radius:10px;cursor:pointer;
+  max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  -webkit-tap-highlight-color:transparent;
+}
+.title-pill:hover{background:var(--surface);color:var(--ac)}
+
+.icon-btn{
+  appearance:none;border:0;background:transparent;color:var(--fg);
+  width:42px;height:42px;border-radius:10px;
+  display:grid;place-items:center;padding:0;cursor:pointer;flex:0 0 auto;
+  -webkit-tap-highlight-color:transparent;font:700 .95rem/1 system-ui,sans-serif;
+  position:relative;
+}
+.icon-btn:hover,.icon-btn:focus-visible{background:var(--surface);color:var(--fg)}
+.icon-btn.active{color:var(--ac);background:var(--ac-soft)}
+.icon-btn svg{display:block;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+#bmSecBtn.active svg{fill:currentColor}
+#pinSecBtn.active svg{fill:currentColor}
+
+.badge-dot{
+  position:absolute;top:5px;right:5px;min-width:16px;height:16px;padding:0 4px;
+  border-radius:999px;background:var(--ac);color:#fff;font-size:.66rem;font-weight:700;
+  display:none;align-items:center;justify-content:center;line-height:1;
+}
+.badge-dot.show{display:inline-flex}
+
+/* Main Container */
+.wrap{max-width:52rem;margin:0 auto;padding:.75rem calc(.4rem + env(safe-area-inset-right,0px)) 4.5rem calc(.4rem + env(safe-area-inset-left,0px))}
+#libraryView{padding:0 .45rem}
+#libraryView,#readerView{transition:opacity .38s cubic-bezier(.16,1,.3,1),transform .38s cubic-bezier(.16,1,.3,1);will-change:opacity,transform}
+#libraryView.view-entering,#readerView.view-entering{opacity:0;transform:translate3d(0,12px,0);transition:none!important}
+#readerView{max-width:var(--reader-width);margin:0 auto;padding:0 var(--reader-px,.75rem);transition:max-width .2s ease,padding .2s ease}
+
+/* Library View */
+
+.resume-card{
+  display:none;align-items:center;justify-content:space-between;gap:.55rem;
+  background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ac);
+  border-radius:14px;padding:.75rem .85rem;margin-bottom:1rem;box-shadow:var(--shadow);
+  font-family:system-ui,-apple-system,sans-serif;
+  touch-action:pan-y;transition:transform .22s ease,opacity .22s ease;
+}
+.resume-card.show{display:flex}
+.resume-info{min-width:0;flex:1}
+.resume-kicker{font-size:.74rem;font-weight:700;color:var(--ac);display:block}
+.resume-title{font-family:var(--reader-font);font-size:clamp(.9rem,calc(var(--reader-size) * .84),1.15rem);font-weight:700;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.resume-actions{display:flex;align-items:center;gap:.3rem;flex-shrink:0}
+.resume-btn{
+  appearance:none;border:0;background:var(--ac);color:#fff;border-radius:10px;
+  padding:.52rem .85rem;font:700 .84rem/1 system-ui,sans-serif;cursor:pointer;flex-shrink:0;
+}
+.resume-hist-btn{
+  appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:10px;
+  padding:.48rem .72rem;font:700 .8rem/1 system-ui,sans-serif;cursor:pointer;flex-shrink:0;
+}
+.resume-hist-btn:active{opacity:.82}
+.hist-list{flex:1;overflow-y:auto;padding:.75rem 1rem 1.2rem;-webkit-overflow-scrolling:touch}
+.hist-row{
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:.68rem .8rem;margin-bottom:.55rem;
+}
+.hist-info{min-width:0;flex:1;cursor:pointer}
+.hist-title{font-family:var(--reader-font);font-size:.96rem;font-weight:700;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-sub{font-size:.77rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:.15rem}
+.hist-pin-btn{
+  appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--mut);
+  border-radius:999px;padding:.38rem .72rem;font:700 .76rem/1 system-ui,sans-serif;cursor:pointer;flex-shrink:0;
+}
+.hist-pin-btn.pinned{background:var(--ac);border-color:var(--ac);color:#fff}
+.hist-del-btn{
+  appearance:none;border:0;background:transparent;color:var(--mut);
+  width:28px;height:28px;border-radius:8px;font-size:.92rem;cursor:pointer;display:grid;place-items:center;flex-shrink:0;
+}
+.hist-del-btn:hover{background:var(--surface);color:var(--fg)}
+.hist-clear-btn{
+  appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);
+  border-radius:9px;padding:.38rem .68rem;font:700 .76rem/1 system-ui,sans-serif;cursor:pointer;
+}
+.resume-close{
+  appearance:none;border:0;background:transparent;color:var(--mut);
+  width:32px;height:32px;border-radius:8px;font-size:1rem;cursor:pointer;
+  display:grid;place-items:center;flex-shrink:0;
+}
+.resume-close:hover{background:var(--surface);color:var(--fg)}
+
+.lib-tabs{
+  display:flex;gap:.4rem;margin-bottom:.9rem;
+  font-family:system-ui,-apple-system,sans-serif;
+}
+.lib-tab{
+  flex:1;appearance:none;border:1px solid var(--line);background:var(--card);color:var(--fg);
+  border-radius:11px;padding:.46rem .25rem;font:700 .78rem/1.2 system-ui,sans-serif;cursor:pointer;
+  white-space:nowrap;
+}
+.lib-tab.active{background:var(--ac);border-color:var(--ac);color:#fff}
+
+.section-lbl{
+  font:700 .8rem/1.2 system-ui,-apple-system,sans-serif;color:var(--mut);
+  margin:.9rem .2rem .5rem;display:flex;align-items:center;gap:.4rem;
+}
+
+.books-grid{display:grid;grid-template-columns:1fr;gap:.65rem}
+@media(min-width:600px){.books-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.books-grid{grid-template-columns:repeat(3,1fr)}.wrap{max-width:74rem}}
+@media(min-width:1024px){
+  #appMain{transition:padding .42s cubic-bezier(.16,1,.3,1)}
+  body.in-reader:not(.toc-collapsed) #tocDrawer{
+    top:calc(58px + env(safe-area-inset-top,0px));transform:none!important;visibility:visible!important;
+    z-index:40;width:300px;box-shadow:none;padding-top:0;
+  }
+  body.in-reader:not(.toc-collapsed) #appMain{max-width:calc(74rem + 316px);padding-left:316px}
+}
+a.fn-ref-link{position:relative}
+@media (hover:none),(pointer:coarse){
+  a.fn-ref-link::after{content:"";position:absolute;inset:-.75em -.55em}
+}
+
+.book-card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:.9rem;display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem;
+  cursor:pointer;transition:transform .14s ease,border-color .18s ease,background .18s ease;
+}
+.book-card:active{transform:scale(.986)}
+.book-card:hover{border-color:var(--ac);background:var(--surface)}
+.book-card.pinned{border-left:4px solid var(--gold)}
+.book-card-main{flex:1;min-width:0}
+.book-card-title{font-family:var(--reader-font);font-weight:700;font-size:clamp(.95rem,calc(var(--reader-size) * .88),1.3rem);line-height:1.45;color:var(--fg);margin-bottom:.3rem}
+.book-card-meta{font:600 .84rem/1.2 system-ui,-apple-system,sans-serif;color:var(--mut)}
+.pin-btn{
+  appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--mut);
+  width:36px;height:36px;border-radius:10px;display:grid;place-items:center;cursor:pointer;flex-shrink:0;
+}
+.pin-btn.active{background:var(--ac-soft);border-color:var(--gold);color:var(--gold)}
+.pin-btn svg{fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.pin-btn.active svg{fill:currentColor}
+
+/* Saved Items List (Bookmarks / Pinned Sections) */
+.saved-list{display:flex;flex-direction:column;gap:.55rem}
+.saved-item{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:.75rem .9rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+}
+.saved-item-main{flex:1;min-width:0;cursor:pointer}
+.saved-item-book{font:700 .74rem/1.2 system-ui,-apple-system,sans-serif;color:var(--ac);margin-bottom:.2rem}
+.saved-item-title{font-family:var(--reader-font);font-weight:700;font-size:clamp(.92rem,calc(var(--reader-size) * .86),1.25rem);color:var(--fg);line-height:1.4}
+.saved-item-snip{font-size:.86rem;color:var(--mut);margin-top:.2rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.del-btn{
+  appearance:none;border:0;background:transparent;color:var(--mut);
+  width:36px;height:36px;border-radius:9px;cursor:pointer;font-size:1rem;flex-shrink:0;
+}
+.del-btn:hover{background:var(--surface);color:#c0392b}
+.empty-box{text-align:center;padding:2rem 1rem;color:var(--mut);font-family:system-ui,-apple-system,sans-serif;font-size:.92rem}
+
+/* Reader View */
+.reader-head{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:1rem 1.1rem;margin-bottom:1rem;
+}
+.reader-crumb{
+  font:600 .8rem/1.35 system-ui,-apple-system,sans-serif;color:var(--ac);
+  margin-bottom:.35rem;display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;
+}
+.reader-crumb a{color:var(--ac);text-decoration:none}
+.reader-h1{margin:0 0 .6rem;font-size:1.38rem;line-height:1.45;color:var(--fg)}
+.reader-actions{
+  display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;
+  padding-top:.6rem;border-top:1px solid var(--line);
+  font-family:system-ui,-apple-system,sans-serif;
+}
+.act-chip{
+  appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);
+  border-radius:9px;padding:.4rem .68rem;font:600 .8rem/1.2 system-ui,sans-serif;
+  display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;
+}
+.act-chip.active{background:var(--ac-soft);border-color:var(--ac);color:var(--ac)}
+.act-chip svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.act-chip.active svg{fill:currentColor}
+
+.reader-body{
+  font-size:var(--reader-size);line-height:var(--reader-lh);
+}
+.reader-body p{
+  margin:.65em 0;text-align:var(--reader-align);overflow-wrap:break-word;
+  hyphens:manual;-webkit-hyphens:manual;text-justify:inter-word;
+  position:relative;border-radius:10px;padding:.1em .2em;transition:background .4s ease;
+}
+.reader-body p,.masala-card p,.sr-snip,.saved-item-snip{unicode-bidi:plaintext}
+.reader-body p.sub-head,.reader-body p.short-p{text-align:left !important}
+.reader-body p.sub-head{color:var(--ac);font-weight:700;margin:1.2em 0 .45em;font-family:"Noto Sans","Roboto","DejaVu Sans",system-ui,-apple-system,sans-serif}
+.reader-h1,.reader-body h3{font-family:"Noto Sans","Roboto","DejaVu Sans",system-ui,-apple-system,sans-serif}
+.masala-card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:.75em .95em;margin:.95em 0;
+  content-visibility:auto;contain-intrinsic-size:auto 220px;
+}
+.masala-card p{margin:.45em 0;padding:0}
+.masala-card p:first-child{margin-top:0}
+.masala-card p:last-of-type{margin-bottom:0}
+.reader-body p.hit-flash{background:var(--ac-soft);box-shadow:0 0 0 3px var(--ac-soft)}
+mark.search-hit{
+  background:rgba(212,175,55,.35);color:inherit;padding:0 2px;border-radius:4px;
+  box-shadow:0 0 0 1px rgba(176,129,36,.4);
+}
+mark.search-hit.primary{
+  background:var(--gold);color:#141210;font-weight:700;
+}
+.clear-hits-bar{
+  display:none;align-items:center;justify-content:space-between;gap:.5rem;
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:.45rem .75rem;margin-bottom:.75rem;font:600 .82rem/1.2 system-ui,-apple-system,sans-serif;
+  color:var(--fg);
+}
+.clear-hits-bar.show{display:flex}
+.clear-hits-btn{
+  appearance:none;border:0;background:var(--ac);color:#fff;border-radius:7px;
+  padding:.3rem .65rem;font:600 .78rem/1.2 system-ui,sans-serif;cursor:pointer;
+}
+.reader-body h3{color:var(--ac);font-size:1.15em;margin:1.3em 0 .45em;line-height:1.45}
+.reader-body .c{text-align:center}
+.masala-tag{color:var(--ac);font-weight:700}
+.p-tools{
+  display:flex;justify-content:flex-end;gap:.35rem;margin-top:.55rem;padding-top:.45rem;
+  border-top:1px dashed var(--line);font-family:system-ui,-apple-system,sans-serif;
+}
+.p-tool-btn{
+  appearance:none;border:0;background:var(--surface);color:var(--mut);
+  border-radius:8px;padding:.28rem .58rem;font:600 .74rem/1.2 system-ui,sans-serif;cursor:pointer;
+}
+.p-tool-btn:hover,.p-tool-btn.active{color:var(--ac);background:var(--ac-soft)}
+
+.book-img-wrap{text-align:center;margin:1rem 0}
+.book-img-wrap img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.img-alt-note{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.65rem .9rem;margin:.8rem 0;text-align:center;font-weight:600;color:var(--ac)}
+
+.fn-box{
+  margin-top:1.5rem;padding:.9rem 1rem;background:var(--surface);
+  border:1px solid var(--line);border-radius:14px;font-size:.9em;color:var(--mut);
+}
+.fn-box-title{font:700 .88rem/1.2 system-ui,sans-serif;color:var(--ac);margin:0 0 .45rem}
+
+.sec-nav{
+  display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin:1.5rem 0 1rem;
+  font-family:system-ui,-apple-system,sans-serif;
+}
+.sec-nav-btn{
+  appearance:none;border:1px solid var(--line);background:var(--card);color:var(--fg);
+  border-radius:13px;padding:.7rem .85rem;text-align:left;cursor:pointer;
+  display:flex;flex-direction:column;gap:.18rem;min-width:0;
+}
+.sec-nav-btn.next{text-align:right}
+.sec-nav-btn:hover{border-color:var(--ac);background:var(--surface)}
+.sec-nav-btn:disabled{opacity:.38;pointer-events:none}
+.sec-nav-dir{font-size:.74rem;font-weight:700;color:var(--ac)}
+.sec-nav-lbl{font-size:.86rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Drawer TOC */
+.backdrop{
+  position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:80;background:rgba(0,0,0,.48);
+  opacity:0;visibility:hidden;transition:opacity .42s cubic-bezier(.16,1,.3,1),visibility 0s linear .42s;
+  touch-action:none;will-change:opacity;
+}
+.backdrop.open{opacity:1;visibility:visible;transition:opacity .42s cubic-bezier(.16,1,.3,1),visibility 0s}
+
+.drawer{
+  position:fixed;top:0;bottom:0;left:0;z-index:90;width:min(88vw,365px);
+  display:flex;flex-direction:column;background:var(--bg);
+  border-right:1px solid var(--line);box-shadow:var(--shadow);
+  transform:translate3d(-102%,0,0);visibility:hidden;will-change:transform;backface-visibility:hidden;contain:layout style;
+  transition:transform .48s cubic-bezier(.16,1,.3,1),visibility 0s linear .48s;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  font-family:system-ui,-apple-system,sans-serif;
+}
+.drawer.open{transform:translate3d(0,0,0);visibility:visible;transition:transform .48s cubic-bezier(.16,1,.3,1),visibility 0s}
+.drawer-head{
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+  padding:.6rem .9rem .6rem .5rem;border-bottom:1px solid var(--line);
+  font-weight:700;font-size:.96rem;color:var(--ac);
+}
+.drawer-filter{position:relative;padding:.55rem .7rem;border-bottom:1px solid var(--line)}
+.drawer-filter input{
+  width:100%;padding:.52rem 2.2rem .52rem .75rem;border-radius:10px;border:1px solid var(--line);
+  background:var(--surface);color:var(--fg);font:500 16px/1.25 system-ui,sans-serif;outline:none;
+}
+.toc-clear-btn{
+  position:absolute;right:1.05rem;top:50%;transform:translateY(-50%);
+  width:26px;height:26px;border:0;border-radius:50%;
+  background:rgba(128,128,128,.22);color:var(--fg);
+  font:700 .78rem/1 system-ui,sans-serif;cursor:pointer;
+  display:grid;place-items:center;padding:0;
+}
+.toc-clear-btn:active{opacity:.75}
+.drawer-filter input:focus{border-color:var(--ac)}
+.drawer-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:.5rem .6rem 2rem}
+.drawer-body ul{list-style:none;margin:0;padding:0}
+.drawer-body ul ul{padding-left:.95rem;border-left:1.5px solid var(--line);margin:.15rem .35rem .25rem 0}
+.drawer-body li{margin:.12rem 0}
+.toc-sec-link{
+  display:block;padding:.45rem .6rem;border-radius:9px;color:var(--fg);
+  text-decoration:none;font-size:.88rem;line-height:1.4;
+}
+.toc-sec-link:hover{background:var(--surface);color:var(--ac)}
+.toc-sec-link.active{background:var(--ac-soft);color:var(--ac);font-weight:700}
+.toc-group-lbl{display:block;padding:.45rem .5rem .2rem;font-weight:700;font-size:.86rem;color:var(--ac)}
+
+/* Settings Drawer */
+.settings-drawer{
+  position:fixed;top:0;bottom:0;left:0;z-index:95;width:min(90vw,360px);
+  display:flex;flex-direction:column;background:var(--bg);
+  border-right:1px solid var(--line);box-shadow:var(--shadow);
+  transform:translate3d(-102%,0,0);visibility:hidden;will-change:transform;backface-visibility:hidden;contain:layout style;
+  transition:transform .48s cubic-bezier(.16,1,.3,1),visibility 0s linear .48s;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.settings-drawer.open{transform:translate3d(0,0,0);visibility:visible;transition:transform .48s cubic-bezier(.16,1,.3,1),visibility 0s}
+.set-head{
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+  padding:.62rem .85rem;border-bottom:1px solid var(--line);
+}
+.set-head-title{font-weight:700;font-size:.96rem;color:var(--fg)}
+.set-head-sub{font-size:.72rem;color:var(--mut);margin-top:.06rem}
+.set-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:.65rem .85rem 1.1rem}
+.set-row{margin-bottom:.72rem;padding-bottom:.68rem;border-bottom:1px solid var(--line)}
+.set-row:last-of-type{border-bottom:0;margin-bottom:.45rem;padding-bottom:0}
+.set-label{font-size:.76rem;font-weight:700;color:var(--mut);margin-bottom:.36rem;display:flex;justify-content:space-between;align-items:center}
+.set-val-lbl{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+.theme-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.32rem}
+.theme-card-btn{
+  appearance:none;border:1.5px solid var(--line);background:var(--card);border-radius:10px;
+  padding:.22rem .18rem .26rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.2rem;
+  color:var(--mut);font:600 .68rem/1.1 system-ui,sans-serif;
+}
+.theme-card-btn.active{border-color:var(--ac);color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.theme-swatch-box{width:100%;height:18px;border-radius:6px;border:1px solid rgba(128,128,128,.28)}
+.sw-auto{background:linear-gradient(135deg,#fbfaf7 50%,#131618 50%)}
+.sw-light{background:#fbfaf7}
+.sw-sepia{background:#f4ecd8}
+.sw-dark{background:#22282d}
+.sw-amoled{background:#000000}
+.sw-glass{
+  background:radial-gradient(circle at 24% 24%,rgba(255,255,255,.72) 0%,rgba(130,134,142,.35) 36%,#161618 68%,#000000 100%);
+  border-color:rgba(255,255,255,.36);box-shadow:inset 0 1px 2px rgba(255,255,255,.45);
+}
+.seg-group{display:flex;gap:.3rem}
+.seg-btn{
+  flex:1;min-width:0;appearance:none;border:1px solid var(--line);background:var(--surface);
+  color:var(--fg);border-radius:9px;padding:.4rem .28rem;font:600 .78rem/1.1 system-ui,sans-serif;
+  cursor:pointer;text-align:center;
+}
+.seg-btn.active{background:var(--ac);border-color:var(--ac);color:#fff}
+.size-row{display:flex;align-items:center;gap:.45rem}
+.size-readout{min-width:2.6rem;text-align:center;font:700 .92rem/1 system-ui,sans-serif;color:var(--fg)}
+.range-slider{
+  width:100%;height:5px;border-radius:999px;accent-color:var(--ac);cursor:pointer;
+  background:var(--surface);
+}
+.toggle-row{
+  display:flex;align-items:center;justify-content:space-between;gap:.65rem;padding:.15rem 0;
+}
+.toggle-info{flex:1;min-width:0}
+.toggle-title{font-size:.84rem;font-weight:700;color:var(--fg)}
+.toggle-desc{font-size:.7rem;color:var(--mut);margin-top:.08rem;line-height:1.3}
+.switch{
+  position:relative;display:inline-block;width:42px;height:24px;flex-shrink:0;cursor:pointer;
+}
+.switch input{opacity:0;width:0;height:0}
+.switch-track{
+  position:absolute;inset:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;transition:background .2s,border-color .2s;
+}
+.switch-track::after{
+  content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;
+  background:var(--mut);transition:transform .2s,background .2s;
+}
+.switch input:checked + .switch-track{background:var(--ac);border-color:var(--ac)}
+.switch input:checked + .switch-track::after{transform:translateX(18px);background:#fff}
+.set-footer-btns{display:flex;gap:.45rem;margin-top:.5rem}
+.set-note{font-size:.7rem;color:var(--mut);margin-top:.55rem;line-height:1.4;text-align:center}
+
+/* Search Full-Screen Overlay */
+.sheet{
+  position:fixed;top:0;right:0;left:0;bottom:0;inset:0;z-index:95;
+  width:100%;max-width:none;margin:0;background:var(--bg);
+  border:0;border-radius:0;box-shadow:none;
+  transform:translate3d(0,44px,0);opacity:0;visibility:hidden;will-change:transform,opacity;backface-visibility:hidden;contain:layout style;
+  transition:transform .46s cubic-bezier(.16,1,.3,1),opacity .34s ease,visibility 0s linear .46s;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);
+  display:flex;flex-direction:column;height:100vh;height:100dvh;max-height:none;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.sheet.open{transform:translate3d(0,0,0);opacity:1;visibility:visible;transition:transform .46s cubic-bezier(.16,1,.3,1),opacity .34s ease,visibility 0s}
+.sheet-head{
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+  padding:.65rem 1rem .65rem .6rem;border-bottom:1px solid var(--line);font-weight:700;color:var(--ac);
+}
+.search-controls{padding:.65rem .85rem;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:.45rem}
+.search-input-row{position:relative;display:flex;gap:.4rem}
+#searchInput{
+  flex:1;padding:.6rem 2.35rem .6rem .8rem;border-radius:10px;border:1px solid var(--line);
+  background:var(--surface);color:var(--fg);font:500 16px/1.25 system-ui,sans-serif;outline:none;
+}
+.search-clear-btn{
+  position:absolute;right:.45rem;top:50%;transform:translateY(-50%);
+  width:28px;height:28px;border:0;border-radius:50%;
+  background:rgba(128,128,128,.22);color:var(--fg);
+  font:700 .8rem/1 system-ui,sans-serif;cursor:pointer;
+  display:grid;place-items:center;padding:0;
+}
+.search-clear-btn:active{opacity:.75}
+#searchInput:focus{border-color:var(--ac)}
+.book-filter-wrap{border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.book-filter-head{
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+  padding:.45rem .65rem;font-size:.82rem;font-weight:700;color:var(--fg);cursor:pointer;
+}
+.book-filter-left{display:flex;align-items:center;gap:.45rem}
+.book-filter-wrap input[type="checkbox"]{width:17px;height:17px;accent-color:var(--ac);cursor:pointer;flex-shrink:0}
+.book-filter-list{
+  max-height:190px;overflow-y:auto;border-top:1px solid var(--line);background:var(--bg);
+}
+.book-filter-wrap.collapsed .book-filter-list{display:none}
+.book-filter-item{
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+  padding:.45rem .65rem;border-bottom:1px solid var(--line);font-size:.83rem;cursor:pointer;
+}
+.book-filter-item:last-child{border-bottom:none}
+.book-filter-item span{flex:1}
+.search-meta{padding:.4rem .9rem 0;font-size:.8rem;font-weight:600;color:var(--mut)}
+.search-results{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:.55rem .8rem 1.2rem}
+.sr-card{
+  display:block;width:100%;text-align:left;appearance:none;border:1px solid var(--line);
+  background:var(--bg);color:var(--fg);border-radius:12px;padding:.7rem .85rem;margin-bottom:.5rem;
+  cursor:pointer;
+}
+.sr-card:hover{border-color:var(--ac);background:var(--surface)}
+.sr-path{font-size:.75rem;font-weight:700;color:var(--ac);margin-bottom:.25rem}
+.sr-snip{font-size:1.05rem;line-height:1.65;color:var(--fg)}
+.sr-snip mark{background:#e6c65c;color:#111;font-weight:700;padding:0 3px;border-radius:4px}
+
+.to-top{
+  position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:60;
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  background:var(--card);color:var(--ac);display:grid;place-items:center;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .2s,transform .2s,visibility .2s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.sel-copy-bar{
+  position:fixed;left:50%;bottom:calc(1.1rem + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);z-index:75;
+  display:flex;align-items:center;gap:.4rem;flex-wrap:nowrap;
+  background:var(--card);border:1.5px solid var(--ac);border-radius:14px;
+  padding:.4rem .55rem;box-shadow:var(--shadow);max-width:95vw;
+}
+.sel-copy-bar[hidden]{display:none !important}
+.sel-copy-btn{
+  appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);
+  border-radius:10px;padding:.42rem .68rem;font:600 .8rem/1.1 system-ui,sans-serif;
+  cursor:pointer;white-space:nowrap;
+}
+.sel-copy-btn.primary{background:var(--ac);color:#fff;border-color:var(--ac)}
+.sel-copy-btn:active{opacity:.8}
+
+.fn-ref-link{
+  display:inline-block;vertical-align:super;font-size:.74em;font-weight:700;line-height:1;
+  color:var(--ac);background:var(--ac-soft);border-radius:5px;padding:2px 5px;margin:0 2px;
+  text-decoration:none;cursor:pointer;
+}
+.fn-ref-link:active{opacity:.75}
+.fn-ref-flash{outline:2px solid var(--ac);outline-offset:2px;border-radius:6px}
+.fn-entry{
+  padding:.5rem .6rem;margin-bottom:.45rem;border-radius:9px;
+  border:1px solid transparent;transition:background .25s,border-color .25s;
+}
+.fn-entry:last-child{margin-bottom:0}
+.fn-entry.fn-hl{background:var(--ac-soft);border-color:var(--ac)}
+.fn-back-btn{
+  display:inline-flex;align-items:center;gap:3px;margin-left:.45rem;
+  padding:2px 8px;border-radius:7px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ac);font:600 .76rem/1.3 system-ui,sans-serif;
+  cursor:pointer;vertical-align:middle;
+}
+.fn-back-btn:active{opacity:.75}
+
+.sel-copy-btn svg,.resume-kicker svg,.section-lbl svg{display:inline-block;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.resume-kicker,.section-lbl{display:inline-flex;align-items:center;gap:.32rem}
+#toast{
+  position:fixed;left:50%;bottom:calc(1.3rem + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%) translateY(14px);
+  background:var(--fg);color:var(--bg);padding:.5rem 1rem;border-radius:999px;
+  font:600 .84rem/1.2 system-ui,sans-serif;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:130;white-space:nowrap;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+[hidden]{display:none!important}
+</style>
+<script>
+(function(){
+  try{
+    var m=localStorage.getItem("sisaz_theme")||"auto";
+    if(["auto","light","sepia","dark","amoled","glass"].indexOf(m)<0) m="auto";
+    var s=parseInt(localStorage.getItem("sisaz_size"),10)||19;
+    s=Math.max(14,Math.min(30,s));
+    var lh=parseFloat(localStorage.getItem("sisaz_lh"))||1.9;
+    lh=Math.max(1.4,Math.min(2.4,lh));
+    var f=localStorage.getItem("sisaz_font")||"system";
+    var w=localStorage.getItem("sisaz_width")||"normal";
+    var a=localStorage.getItem("sisaz_align")||"left";
+    if(a==="right") a="left";
+    var rm=localStorage.getItem("sisaz_rm")==="1";
+    var d=document.documentElement;
+    var ua=navigator.userAgent||"";
+    var dark=ua.indexOf("AppThemeDark")>=0 ? true : (ua.indexOf("AppThemeLight")>=0 ? false : (window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches));
+    var res=m==="auto"?(dark?"dark":"light"):m;
+    d.setAttribute("data-mode",m);
+    d.setAttribute("data-theme",res);
+    d.style.setProperty("--reader-size",s+"px");
+    d.style.setProperty("--reader-lh",String(lh));
+    if(f==="system"||f==="serif"||f==="sans") d.setAttribute("data-font",f);
+    if(w==="narrow"||w==="wide") d.setAttribute("data-width",w);
+    if(a==="left"||a==="justify") d.setAttribute("data-align",a);
+    if(rm) d.classList.add("reduce-motion");
+    var cols={light:"#fbfaf7",sepia:"#f4ecd8",dark:"#131618",amoled:"#000000",glass:"#000000"};
+    var mt=document.querySelector('meta[name="theme-color"]');
+    if(mt) mt.setAttribute("content",cols[res]||"#fbfaf7");
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+<div id="progressBar" aria-hidden="true"></div>
+
+<header class="appbar">
+  <div class="appbar-start">
+    <button type="button" class="icon-btn" id="settingsBtn" title="Görünüş və şrift" aria-label="Görünüş və şrift"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    <button type="button" class="icon-btn" id="tocBtn" title="Mündəricat" aria-label="Mündəricat" hidden>
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+  <div class="appbar-mid">
+    <button type="button" class="title-pill" id="headerTitle">Fətva kitabları</button>
+  </div>
+  <div class="appbar-end">
+    <button type="button" class="icon-btn" id="bmSecBtn" title="Seçilmişlər" aria-label="Seçilmişlər" hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z"/></svg>
+    </button>
+    <button type="button" class="icon-btn" id="searchBtn" title="Axtarış" aria-label="Axtarış">
+      <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Settings Drawer -->
+<aside class="settings-drawer" id="settingsDrawer" role="dialog" aria-label="Oxu ayarları" aria-hidden="true">
+  <div class="set-head">
+    <div>
+      <div class="set-head-title">Oxu ayarları</div>
+      <div class="set-head-sub">Görünüş, şrift və rahatlıq</div>
+    </div>
+    <button type="button" class="icon-btn" id="settingsClose" aria-label="Bağla">✕</button>
+  </div>
+  <div class="set-body">
+    <div class="set-row">
+      <div class="set-label"><span>Görünüş</span><span class="set-val-lbl" id="themeNameLbl">Avto</span></div>
+      <div class="theme-cards" id="themeGroup">
+        <button type="button" class="theme-card-btn" data-theme-opt="auto"><span class="theme-swatch-box sw-auto"></span><span>Avto</span></button>
+        <button type="button" class="theme-card-btn" data-theme-opt="light"><span class="theme-swatch-box sw-light"></span><span>Açıq</span></button>
+        <button type="button" class="theme-card-btn" data-theme-opt="sepia"><span class="theme-swatch-box sw-sepia"></span><span>Sepiya</span></button>
+        <button type="button" class="theme-card-btn" data-theme-opt="dark"><span class="theme-swatch-box sw-dark"></span><span>Tünd</span></button>
+        <button type="button" class="theme-card-btn" data-theme-opt="amoled"><span class="theme-swatch-box sw-amoled"></span><span>AMOLED</span></button>
+        <button type="button" class="theme-card-btn" data-theme-opt="glass"><span class="theme-swatch-box sw-glass"></span><span>Şüşə</span></button>
+      </div>
+    </div>
+
+    <div class="set-row">
+      <div class="set-label"><span>Mətn ölçüsü</span><span class="set-val-lbl" id="fontValTop">19 px</span></div>
+      <div class="size-row">
+        <button type="button" class="seg-btn" id="fontDec">A−</button>
+        <span class="size-readout" id="fontVal">19</span>
+        <button type="button" class="seg-btn" id="fontInc">A+</button>
+      </div>
+    </div>
+
+    <div class="set-row">
+      <div class="set-label"><span>Şrift</span></div>
+      <div class="seg-group">
+        <button type="button" class="seg-btn" data-font-opt="serif">Klassik</button>
+        <button type="button" class="seg-btn" data-font-opt="system">Sistem</button>
+        <button type="button" class="seg-btn" data-font-opt="sans">Sadə</button>
+      </div>
+    </div>
+
+    <div class="set-row">
+      <div class="set-label"><span>Sətirlərarası məsafə</span><span class="set-val-lbl" id="lhVal">1.90</span></div>
+      <input type="range" class="range-slider" id="lhSlider" min="1.45" max="2.40" step="0.05" value="1.90" aria-label="Sətirlərarası məsafə">
+    </div>
+
+    <div class="set-row">
+      <div class="set-label"><span>Mətnin eni</span></div>
+      <div class="seg-group">
+        <button type="button" class="seg-btn" data-width-opt="narrow">Dar</button>
+        <button type="button" class="seg-btn" data-width-opt="normal">Normal</button>
+        <button type="button" class="seg-btn" data-width-opt="wide">Geniş</button>
+      </div>
+    </div>
+
+    <div class="set-row">
+      <div class="set-label"><span>Düzləndirmə</span></div>
+      <div class="seg-group">
+        <button type="button" class="seg-btn" data-align-opt="left">Sola</button>
+        <button type="button" class="seg-btn" data-align-opt="justify">Eninə</button>
+      </div>
+    </div>
+
+    <div class="set-row">
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-title">Ərəb hərəkələri</div>
+          <div class="toggle-desc">Ərəbcə ayə və mətnlərdə hərəkələri göstər.</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="tashkeelToggle" checked>
+          <span class="switch-track"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="set-row">
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-title">Animasiyaları azalt</div>
+          <div class="toggle-desc">Hərəkətsiz, sakit keçidlər.</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="reduceMotionToggle">
+          <span class="switch-track"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="set-footer-btns">
+      <button type="button" class="seg-btn" id="resetSettingsBtn">Sıfırla</button>
+      <button type="button" class="seg-btn" id="openSavedFromSetBtn">Seçilmişlər</button>
+    </div>
+    <div class="set-note">Bütün ayarlar bu cihazda saxlanılır. Kitabxana tam oflayn işləyir.</div>
+  </div>
+</aside>
+
+<div class="backdrop" id="backdrop"></div>
+
+<!-- TOC Drawer -->
+<aside class="drawer" id="tocDrawer" aria-hidden="true">
+  <div class="drawer-head">
+    <span id="drawerBookTitle">Mündəricat</span>
+    <button type="button" class="icon-btn" id="drawerClose" aria-label="Bağla">✕</button>
+  </div>
+  <div class="drawer-filter">
+    <input type="search" id="tocFilterInput" placeholder="Mündəricatda süzgəc..." autocomplete="off">
+    <button type="button" class="toc-clear-btn" id="tocFilterClear" aria-label="Təmizlə" hidden>✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<!-- Search Bottom Sheet -->
+<div class="sheet" id="searchSheet" aria-hidden="true">
+  <div class="sheet-head">
+    <span>Kitablarda axtarış</span>
+    <button type="button" class="icon-btn" id="searchClose" aria-label="Bağla">✕</button>
+  </div>
+  <div class="search-controls">
+    <div class="search-input-row">
+      <input type="search" id="searchInput" placeholder="Məsələ və ya söz axtarın (məs: dəstəmaz, xums)..." autocomplete="off">
+      <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Axtarışı təmizlə" hidden>✕</button>
+    </div>
+    <div class="book-filter-wrap" id="bookFilterWrap">
+      <div class="book-filter-head" id="bookFilterToggle">
+        <label class="book-filter-left" onclick="event.stopPropagation()">
+          <input type="checkbox" id="searchSelectAll" checked>
+          <span>Bütün kitabları seç (<span id="searchSelectedCount">0</span>)</span>
+        </label>
+        <span id="bookFilterChevron">▾</span>
+      </div>
+      <div class="book-filter-list" id="searchBookList"></div>
+    </div>
+  </div>
+  <div class="search-meta" id="searchMeta">Axtarış üçün ən azı 2 hərf daxil edin.</div>
+  <div class="search-results" id="searchResults"></div>
+</div>
+
+<!-- Reading History Bottom Sheet -->
+<div class="sheet" id="historySheet" aria-hidden="true">
+  <div class="sheet-head">
+    <span>Oxuma tarixçəsi</span>
+    <div style="display:flex;align-items:center;gap:.4rem">
+      <button type="button" class="hist-clear-btn" id="clearUnpinnedHistBtn">Sabitlənməyənləri sil</button>
+      <button type="button" class="icon-btn" id="historyClose" aria-label="Bağla">✕</button>
+    </div>
+  </div>
+  <div class="hist-list" id="historyList"></div>
+</div>
+
+<main class="wrap" id="appMain">
+  <!-- Library View -->
+  <section id="libraryView">
+    <div class="resume-card" id="resumeCard">
+      <div class="resume-info">
+        <span class="resume-kicker"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z"/></svg> Oxumağa davam et</span>
+        <span class="resume-title" id="resumeTitle"></span>
+      </div>
+      <div class="resume-actions">
+        <button type="button" class="resume-btn" id="resumeBtn">Davam et</button>
+        <button type="button" class="resume-hist-btn" id="resumeHistBtn" title="Oxuma tarixçəsi">Tarixçə</button>
+      </div>
+    </div>
+
+    <div class="lib-tabs">
+      <button type="button" class="lib-tab active" data-libtab="books">Kitablar (6)</button>
+      <button type="button" class="lib-tab" data-libtab="bookmarks">Seçilmişlər (<span id="bmTabCount">0</span>)</button>
+      <button type="button" class="lib-tab" data-libtab="pinned">Bərkidilənlər (<span id="pinTabCount">0</span>)</button>
+    </div>
+
+    <div id="tabBooks">
+      <div id="pinnedBooksSection" style="margin-bottom:.75rem" hidden>
+        <div class="section-lbl"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 17v5M9 3h6l1 7 3 2v2H5v-2l3-2z"/></svg> Bərkidilmiş kitablar</div>
+        <div class="books-grid" id="pinnedBooksGrid"></div>
+      </div>
+      <div class="books-grid" id="allBooksGrid"></div>
+    </div>
+
+    <div id="tabBookmarks" hidden>
+      <div class="saved-list" id="bookmarksList"></div>
+    </div>
+
+    <div id="tabPinned" hidden>
+      <div class="saved-list" id="pinnedSecsList"></div>
+    </div>
+  </section>
+
+  <!-- Reader View -->
+  <section id="readerView" hidden>
+    <article class="reader-head">
+      <div class="reader-crumb">
+        <a href="#home" id="crumbHome">Kitabxana</a>
+        <span>‹</span>
+        <span id="crumbBook"></span>
+      </div>
+      <h1 class="reader-h1" id="secTitle"></h1>
+      <div class="reader-actions">
+        <button type="button" class="act-chip" id="pinSecBtn">
+          <svg viewBox="0 0 24 24"><path d="M12 17v5M9 3h6l1 7 3 2v2H5v-2l3-2z"/></svg>
+          <span>Bərkit</span>
+        </button>
+        <button type="button" class="act-chip" id="bmSecChip">
+          <svg viewBox="0 0 24 24"><path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z"/></svg>
+          <span>Saxla</span>
+        </button>
+        <button type="button" class="act-chip" id="copySecBtn">
+          <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Kopyala</span>
+        </button>
+        <button type="button" class="act-chip" id="shareSecBtn">
+          <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+          <span>Paylaş</span>
+        </button>
+      </div>
+    </article>
+
+    <div class="clear-hits-bar" id="clearHitsBar">
+      <span id="clearHitsLbl"></span>
+      <button type="button" class="clear-hits-btn" id="clearHitsBtn">Vurğunu sil ✕</button>
+    </div>
+
+    <div class="reader-body" id="secBody"></div>
+
+    <div class="fn-box" id="secFnBox" hidden>
+      <div class="fn-box-title">Qeydlər və izahlar</div>
+      <div id="secFnBody"></div>
+    </div>
+
+    <nav class="sec-nav">
+      <button type="button" class="sec-nav-btn prev" id="prevSecBtn">
+        <span class="sec-nav-dir">← Əvvəlki</span>
+        <span class="sec-nav-lbl" id="prevSecLbl"></span>
+      </button>
+      <button type="button" class="sec-nav-btn next" id="nextSecBtn">
+        <span class="sec-nav-dir">Növbəti →</span>
+        <span class="sec-nav-lbl" id="nextSecLbl"></span>
+      </button>
+    </nav>
+  </section>
+</main>
+
+<button type="button" class="to-top" id="toTop" aria-label="Yuxarı">
+  <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<div class="sel-copy-bar" id="selCopyBar" hidden>
+  <button type="button" class="sel-copy-btn" id="selCopyPlain"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Kopyala</button>
+  <button type="button" class="sel-copy-btn primary" id="selCopySrc"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Mənbə ilə</button>
+  <button type="button" class="sel-copy-btn" id="selShareSrc"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> Paylaş</button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script id="library-data" type="application/json">[{"id": "24199", "t": "İZAHLI ŞƏRİƏT HÖKMLƏRİ", "n": 46, "toc": "", "s": [{"id": "3667", "t": "TƏQLİDİN HÖKMLƏRİ"}, {"id": "3668", "t": "TƏHARƏTİN HÖKMLƏRİ"}, {"id": "3669", "t": "NƏCASƏTLƏR"}, {"id": "3670", "t": "PAKLAYICILAR"}, {"id": "3671", "t": "QABLARIN HÖKMLƏRİ"}, {"id": "3672", "t": "DƏSTƏMAZ"}, {"id": "3673", "t": "VACİB QÜSLLƏR"}, {"id": "3674", "t": "MÖHTƏZİRİN (CAN VERƏNİN) HÖKMLƏRİ"}, {"id": "3675", "t": "MÜSTƏHƏB QÜSLLƏR"}, {"id": "3676", "t": "TƏYƏMMÜM"}, {"id": "3677", "t": "NAMAZIN HÖKMLƏRİ"}, {"id": "3678", "t": "ORUCUN HÖKMLƏRİ"}, {"id": "3679", "t": "XÜMSÜN HÖKMLƏRİ"}, {"id": "3680", "t": "ƏMR BİL-MƏRUF VƏ NƏHY ƏNİL-MÜNKƏR"}, {"id": "3681", "t": "ZƏKATIN HÖKMLƏRİ"}, {"id": "3682", "t": "HƏCCİN HÖKMLƏRİ"}, {"id": "3683", "t": "AL-VERİN HÖKMLƏRİ"}, {"id": "3684", "t": "ŞƏRİKLİK HÖKMLƏRİ"}, {"id": "3685", "t": "SÜLH (RAZILAŞMANIN HÖKMLƏRİ)"}, {"id": "3686", "t": "İCARƏNİN HÖKMLƏRİ"}, {"id": "3687", "t": "MÜZARİBƏNİN HÖKMLƏRİ"}, {"id": "3688", "t": "CÜALƏNİN HÖKMLƏRİ"}, {"id": "3689", "t": "MÜZARİƏNİN HÖKMLƏRİ"}, {"id": "3690", "t": "MUSAQAT (SUVARMAQ) VƏ MUĞARİSƏNİN (AĞAC ƏKMƏK) HÖKMLƏRİ"}, {"id": "3691", "t": "ÖZ MALLARININ İSTİFADƏSİNDƏN QADAĞAN EDİLMİŞ ŞƏXSLƏR"}, {"id": "3692", "t": "VƏKALƏTİN HÖKMLƏRİ"}, {"id": "3693", "t": "BORCUN HÖKMLƏRİ"}, {"id": "3694", "t": "HƏVALƏ VERMƏYİN HÖKMLƏRİ"}, {"id": "3695", "t": "RƏHNİN HÖKMLƏRİ"}, {"id": "3696", "t": "ZAMİN OLMAĞIN HÖKMLƏRİ"}, {"id": "3697", "t": "KƏFALƏTİN HÖKMLƏRİ"}, {"id": "3698", "t": "VƏDİƏNİN (ƏMANƏTİN) HÖKMLƏRİ"}, {"id": "3699", "t": "ARİYƏNİN HÖKMLƏRİ"}, {"id": "3700", "t": "NİKAHIN HÖKMLƏRİ"}, {"id": "3701", "t": "SÜD VERMƏNİN HÖKMLƏRİ"}, {"id": "3702", "t": "TƏLAQIN HÖKMLƏRİ"}, {"id": "3703", "t": "QƏSBİN HÖKMLƏRİ"}, {"id": "3704", "t": "HEYVANLARIN BAŞINI KƏSMƏYİN VƏ - OVLAMAĞIN HÖKMLƏRİ"}, {"id": "3705", "t": "YEMƏLİLƏRİN VƏ İÇMƏLİLƏRİN HÖKMLƏRİ"}, {"id": "3706", "t": "NƏZR VƏ ƏHDİN HÖKMLƏRİ"}, {"id": "3707", "t": "AND İÇMƏYİN HÖKMLƏRİ"}, {"id": "3708", "t": "VƏQFİN HÖKMLƏRİ"}, {"id": "3709", "t": "VƏSİYYƏTİN HÖKMLƏRİ"}, {"id": "3710", "t": "İRSİN HÖKMLƏRİ"}, {"id": "3711", "t": "ƏLAVƏLƏR"}, {"id": "3712", "t": "ŞƏRİ TERMİNLƏRİN İZAHI"}]}, {"id": "25262", "t": "Geniş izahlı şəriət məsələləri, 1-ci cild", "n": 39, "toc": "", "s": [{"id": "4067", "t": "ÖN SÖZ"}, {"id": "4068", "t": "Təqlidin zəruriliyinin səbəbi, TƏQLİD"}, {"id": "4069", "t": "SULARLA ƏLAQƏDAR HÖKMLƏR"}, {"id": "4070", "t": "Ayaqyolu (sidik və nəcis ifrazı) ilə bağlı hökmlər"}, {"id": "4071", "t": "NƏCASƏTLƏR"}, {"id": "4072", "t": "PAKLAYICILAR"}, {"id": "4073", "t": "Qablarla bağlı hökmlər"}, {"id": "4074", "t": "DƏSTƏMAZ"}, {"id": "4075", "t": "Quran və mübarək adlarla bağlı bəzi hökmlər"}, {"id": "4076", "t": "QÜSL"}, {"id": "4077", "t": "ÜÇ QAN (QADINLARA MƏXSUS HÖKMLƏR)"}, {"id": "4078", "t": "MEYYİTİN HÖKMLƏRİ"}, {"id": "4079", "t": "TƏYƏMMÜM"}, {"id": "4080", "t": "NAMAZ"}, {"id": "4081", "t": "Azan və iqamə"}, {"id": "4082", "t": "NAMAZIN VACİBATI"}, {"id": "4083", "t": "NAMAZI POZAN HAL VƏ HƏRƏKƏTLƏR"}, {"id": "4084", "t": "Namazı dayandırmaq və onun hissələrini artırmaq və azaltmaq"}, {"id": "4085", "t": "Namazda şəkk halları"}, {"id": "4086", "t": "Səhv səcdəsi"}, {"id": "4087", "t": "Unudulmuş səcdə və təşəhhüdün qəzası"}, {"id": "4088", "t": "MÜSAFİR NAMAZI"}, {"id": "4089", "t": "Qəza namazı"}, {"id": "4090", "t": "Atanın (böyük oğula vacib olan) qəza namazı"}, {"id": "4091", "t": "Camaat namazı"}, {"id": "4092", "t": "CÜMƏ NAMAZI"}, {"id": "4093", "t": "AYAT NAMAZI"}, {"id": "4094", "t": "MÜSTƏHƏB NAMAZLAR"}, {"id": "4095", "t": "FİTR VƏ QURBAN BAYRAMI NAMAZI"}, {"id": "4096", "t": "NİYABƏT (NAMAZ VƏ DİGƏR İBADƏT İŞLƏRİNDƏ NAİBLİK)"}, {"id": "4097", "t": "NAMAZIN VAXTI İLƏ BAĞLI BİR NEÇƏ YENİ MƏSƏLƏ"}, {"id": "4098", "t": "ORUC"}, {"id": "4099", "t": "Orucun vaxtı ilə bağlı bir neçə yeni məsələ"}, {"id": "4100", "t": "ETİKAF"}, {"id": "4101", "t": "HƏCC"}, {"id": "4102", "t": "YAXŞI İŞƏ SÖVQ ETMƏK VƏ PİS İŞDƏN ÇƏKİNDİRMƏK"}, {"id": "4103", "t": "XÜMS"}, {"id": "4104", "t": "MALIN ZƏKATI"}, {"id": "4105", "t": "FİTRƏ ZƏKATI (FİTRİYYƏ)"}]}, {"id": "25245", "t": "Həccin hökmləri və əlavələr", "n": 7, "toc": "", "s": [{"id": "4060", "t": "Birinci fəsil » Həccin vacib olma şərtləri"}, {"id": "4061", "t": "İkinci fəsl » Həcc və ümrənin qismləri"}, {"id": "4062", "t": "Üçüncü fəsl » Ehram halında haram olan işlər"}, {"id": "4063", "t": "Dördüncü fəsl » Təməttö ümrəsinin əməlləri"}, {"id": "4064", "t": "Beşinci fəsl » Təməttö həccinin əməlləri"}, {"id": "4065", "t": "Altıncı fəsl » Məhdud və məhsurun hökmləri"}, {"id": "4066", "t": "HƏCC ƏMƏLLƏRİ İLƏ BAĞLI SUAL-CAVABLAR (Mülhəqate-mənasike-həcc)"}]}, {"id": "25246", "t": "QƏRB ÖLKƏLƏRİNDƏ MƏSKUNLAŞANLAR ÜÇÜN FİQH TƏLİMİ", "n": 17, "toc": "", "s": [{"id": "4043", "t": "ÖN SÖZ"}, {"id": "4044", "t": "I HİSSƏ: İBADƏTLƏR"}, {"id": "4045", "t": "QİDALAR"}, {"id": "4046", "t": "GEYİMLƏR"}, {"id": "4047", "t": "ÜÇÜNCÜ FƏSİL: MÜSƏLMAN İMMİQRANT VƏ YAŞADIĞI ÖLKƏNİN QANUNVERCİLİYİ"}, {"id": "4048", "t": "DÖRDÜNCÜ FƏSİL: BİZNES VƏ SƏRMAYƏ"}, {"id": "4049", "t": "BEŞİNCİ FƏSİL: İCTİMAİ ƏLAQƏLƏR VƏ SOSİAL MÜNASİBƏTLƏR"}, {"id": "4050", "t": "ALTINCI FƏSİL: SƏHİYYƏ VƏ TİBB"}, {"id": "4051", "t": "YEDDİNCİ FƏSİL: AİLƏ HƏYATI VƏ NİKAH"}, {"id": "4052", "t": "SƏKKİZİNCİ FƏSİL: GƏNCLƏRİ MARAQLANDIRAN MƏSƏLƏLƏR"}, {"id": "4053", "t": "DOQQUZUNCU FƏSİL: QADINLARI MARAQLANDIRAN MƏSƏLƏLƏR"}, {"id": "4054", "t": "ONUNCU FƏSİL: MUSİQİ, MÜĞƏNNİLİK VƏ RƏQS"}, {"id": "4055", "t": "ON BİRİNCİ FƏSİL: MÜXTƏLİF MÖVZULAR"}, {"id": "4056", "t": "SON SÖZ"}, {"id": "4057", "t": "I ƏLAVƏ » YEYİNTİ SƏNAYESİNDƏ İSTİFADƏ OLUNAN BAŞLICA HARAM QİDA MADDƏLƏRİ"}, {"id": "4058", "t": "II ƏLAVƏ » YEYİLMƏSİ HALAL OLAN BƏZİ PULCUQLU BALIQLAR"}, {"id": "4059", "t": "İSTİFADƏ OLUNAN ƏDƏBİYYAT"}]}, {"id": "25685", "t": "Qadınların şəriət hökümlərinin  sadə şəkildə öyrədilməsi", "n": 7, "toc": "", "s": [{"id": "4115", "t": "Diqqət"}, {"id": "4116", "t": "Ön söz"}, {"id": "4117", "t": "Heyz barəsində müsahibə"}, {"id": "4118", "t": "İstihazə barəsində bir danışıq"}, {"id": "4119", "t": "Nifas haqqında danışıq"}, {"id": "4120", "t": "Qüsl haqqında bir danışıq"}, {"id": "4121", "t": "Təyəmmüm haqqında bir danışıq"}]}, {"id": "qa", "t": "İstiftaat (Sual və cavablar)", "n": 66, "toc": "", "s": [{"id": "02631", "t": "Alğı-satqı"}, {"id": "02681", "t": "Abort"}, {"id": "02457", "t": "Balıq"}, {"id": "02606", "t": "Bank"}, {"id": "02719", "t": "Bəzənmək"}, {"id": "02465", "t": "Cənabət"}, {"id": "02635", "t": "Cinsi yaxınlıq"}, {"id": "02682", "t": "Cinsiyyətin dəyişdirilməsi"}, {"id": "02474", "t": "Dəri"}, {"id": "02718", "t": "Dəstəmazını saxlaya bilməyən şəxs"}, {"id": "02799", "t": "Dövlət əmlakı"}, {"id": "02605", "t": "Ər-arvad münasibəti"}, {"id": "02684", "t": "Ər-arvad hüquqları"}, {"id": "02487", "t": "Qüsl"}, {"id": "02685", "t": "Qəyyumluq və himayə"}, {"id": "02696", "t": "Qumar oyunlar"}, {"id": "02608", "t": "Heyvan kəsmək"}, {"id": "02707", "t": "Həkim"}, {"id": "02708", "t": "Həyat yoldanışın hüquqları"}, {"id": "02724", "t": "Həcc - istitaət"}, {"id": "02725", "t": "Hicab"}, {"id": "02727", "t": "Hamiləliyin qarşısını almaq"}, {"id": "02502", "t": "İnternet"}, {"id": "02705", "t": "İctimai şəbəkələr"}, {"id": "02694", "t": "Kreditlə alğı-satqı"}, {"id": "02716", "t": "Gecə namazı"}, {"id": "02632", "t": "Xüms"}, {"id": "02729", "t": "İxtilat"}, {"id": "02538", "t": "Müvəqqəti nikah"}, {"id": "02686", "t": "Musiqi, mahnı"}, {"id": "02543", "t": "Namaz"}, {"id": "02545", "t": "Namaz - qılınmayan namazlar"}, {"id": "02679", "t": "Namazda fikri toplamaq"}, {"id": "02683", "t": "Nikah siğəsi"}, {"id": "02558", "t": "Oruc-hamilə"}, {"id": "02559", "t": "Səfərdə oruc"}, {"id": "02636", "t": "Orucu pozan işlər"}, {"id": "02645", "t": "Oruc və iş"}, {"id": "02646", "t": "Oruc və zəiflik"}, {"id": "02648", "t": "Oruc və xəstəlik"}, {"id": "02728", "t": "Oruc və uşağa süd vermək"}, {"id": "02730", "t": "Oruc tutmamaq"}, {"id": "02803", "t": "Orucu bilərəkdən pozmaq"}, {"id": "02804", "t": "Oruc-dişləri yumaq"}, {"id": "02805", "t": "Oruc-sprey"}, {"id": "02806", "t": "Oruc-iynə"}, {"id": "02566", "t": "Pak edənlər"}, {"id": "02798", "t": "Surətçıxarma və müəllif hüquqları"}, {"id": "02575", "t": "Siqaret və qəlyan"}, {"id": "02599", "t": "Sidik və İfrazat"}, {"id": "02607", "t": "Süni saçlar"}, {"id": "02634", "t": "Səfərdə namaz və orucun hökmü"}, {"id": "02678", "t": "Səcdə səhih olanlar"}, {"id": "02680", "t": "Səfəri çox olanlar"}, {"id": "02721", "t": "Saqqal"}, {"id": "02797", "t": "Sədəqə"}, {"id": "02810", "t": "Spirt"}, {"id": "02571", "t": "Şahmat"}, {"id": "02726", "t": "Tapılan pul və əşyalar"}, {"id": "02589", "t": "Vasvasılıq"}, {"id": "02633", "t": "Vətənin hökmləri"}, {"id": "02720", "t": "Valideynin hüquqları"}, {"id": "02593", "t": "Yeməlilər və içməlilər"}, {"id": "02609", "t": "Yeməkxana"}, {"id": "02802", "t": "Yeni ayın görünməsi"}, {"id": "02809", "t": "Zəhmət haqqı"}]}]</script>
+<script>
+window.onerror = function(msg, url, line){
+  var g = document.getElementById("allBooksGrid");
+  if(g && !g.children.length) g.textContent = "JS Error (L" + line + "): " + msg;
+};
+(function(){
+  "use strict";
+
+  var BOOKS = JSON.parse(document.getElementById("library-data").textContent);
+  var BOOK_MAP = {};
+  BOOKS.forEach(function(b){
+    BOOK_MAP[b.id] = b;
+    b.secMap = {};
+    b.s.forEach(function(s, idx){ s.idx = idx; b.secMap[s.id] = s; });
+  });
+  var _bookLoadCbs = {};
+  var _bookLoading = {};
+  window.__SIS_BOOK = function(bid, payload){
+    var b = BOOK_MAP[bid];
+    if(b && payload){
+      b.toc = payload.toc || "";
+      var secs = payload.secs || {};
+      for(var i = 0; i < b.s.length; i++){
+        var sec = b.s[i];
+        var d = secs[sec.id];
+        if(d){ sec.b = d.b || ""; sec.f = d.f || ""; }
+        else { sec.b = sec.b || ""; sec.f = sec.f || ""; }
+      }
+      b._loaded = true;
+    }
+    _bookLoading[bid] = false;
+    var cbs = _bookLoadCbs[bid] || [];
+    delete _bookLoadCbs[bid];
+    for(var j = 0; j < cbs.length; j++){ try{ cbs[j](b); }catch(e){} }
+  };
+  function ensureBookLoaded(bid, cb){
+    var b = BOOK_MAP[bid];
+    if(!b){ if(cb) cb(null); return; }
+    if(b._loaded){ if(cb) cb(b); return; }
+    if(!_bookLoadCbs[bid]) _bookLoadCbs[bid] = [];
+    if(cb) _bookLoadCbs[bid].push(cb);
+    if(_bookLoading[bid]) return;
+    _bookLoading[bid] = true;
+    var sc = document.createElement("script");
+    sc.src = "books/b_" + bid + ".js";
+    sc.async = true;
+    sc.onerror = function(){
+      _bookLoading[bid] = false;
+      var cbs = _bookLoadCbs[bid] || [];
+      delete _bookLoadCbs[bid];
+      for(var j = 0; j < cbs.length; j++){ try{ cbs[j](null); }catch(e){} }
+    };
+    document.head.appendChild(sc);
+  }
+  function ensureBooksLoaded(ids, onProgress, onDone){
+    var missing = ids.filter(function(id){ return BOOK_MAP[id] && !BOOK_MAP[id]._loaded; });
+    if(!missing.length){ onDone(); return; }
+    var idx = 0;
+    function next(){
+      if(idx >= missing.length){ onDone(); return; }
+      if(onProgress) onProgress(idx + 1, missing.length);
+      var id = missing[idx++];
+      ensureBookLoaded(id, function(){ setTimeout(next, 0); });
+    }
+    next();
+  }
+  var _searchSeq = 0;
+
+
+  var memStore = {};
+  function sGet(k, fb){ try{ var v=localStorage.getItem(k); return v!==null?v:(k in memStore?memStore[k]:fb); }catch(e){ return k in memStore?memStore[k]:fb; } }
+  function sSet(k, v){ memStore[k]=String(v); try{ localStorage.setItem(k, v); }catch(e){} }
+  function sJson(k, fb){ try{ var v=JSON.parse(sGet(k,"null")); return v!==null?v:fb; }catch(e){ return fb; } }
+
+  function normMap(str){
+    var s = String(str||""), out = "", map = [], pendingSpace = false, spaceAt = 0;
+    for(var i = 0; i < s.length; i++){
+      var ch = s.charAt(i), code = s.charCodeAt(i);
+      if((code >= 0x064B && code <= 0x065F) || code === 0x0670 || (code >= 0x06D6 && code <= 0x06ED) || code === 0x0640 || code === 0x00AD) continue;
+      if(code === 0x0307) continue;
+      if(ch === "İ") ch = "i";
+      else if(ch === "I") ch = "ı";
+      else if(ch === "أ" || ch === "إ" || ch === "آ" || ch === "ٱ") ch = "ا";
+      else if(ch === "ى") ch = "ي";
+      else if(ch === "ة") ch = "ه";
+      else ch = ch.toLowerCase();
+      if(/\s/.test(ch)){
+        if(!pendingSpace){ spaceAt = i; pendingSpace = true; }
+        continue;
+      }
+      if(pendingSpace && out.length){ out += " "; map.push(spaceAt); }
+      pendingSpace = false;
+      out += ch;
+      map.push(i);
+    }
+    return { norm: out, map: map, orig: s };
+  }
+  function normAr(str){ return normMap(str).norm; }
+  function isArMark(code){
+    return (code >= 0x064B && code <= 0x065F) || code === 0x0670 || (code >= 0x06D6 && code <= 0x06ED);
+  }
+  function highlightTextNode(node, qNorm, isPrimaryTarget){
+    var txt = node.nodeValue;
+    var nm = normMap(txt);
+    if(!nm.norm || nm.norm.indexOf(qNorm) < 0) return null;
+    var frag = document.createDocumentFragment();
+    var cursor = 0, searchFrom = 0, firstMark = null;
+    while(true){
+      var pos = nm.norm.indexOf(qNorm, searchFrom);
+      if(pos < 0) break;
+      var origStart = nm.map[pos];
+      var origEnd = nm.map[pos + qNorm.length - 1] + 1;
+      while(origEnd < txt.length && isArMark(txt.charCodeAt(origEnd))) origEnd++;
+      if(origStart > cursor) frag.appendChild(document.createTextNode(txt.slice(cursor, origStart)));
+      var mk = document.createElement("mark");
+      mk.className = "search-hit" + (isPrimaryTarget && !firstMark ? " primary" : "");
+      mk.textContent = txt.slice(origStart, origEnd);
+      if(!firstMark) firstMark = mk;
+      frag.appendChild(mk);
+      cursor = origEnd;
+      searchFrom = pos + qNorm.length;
+    }
+    if(cursor < txt.length) frag.appendChild(document.createTextNode(txt.slice(cursor)));
+    return { frag: frag, firstMark: firstMark };
+  }
+
+  function escHtml(s){
+    return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  var toastEl = document.getElementById("toast");
+  var toastT = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ toastEl.classList.remove("show"); }, 1900);
+  }
+
+  function copyText(txt){
+    txt = String(txt || "").replace(/\u00AD/g, "");
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ showToast("Kopyalandı"); }, function(){ fallbackCopy(txt); });
+    } else {
+      fallbackCopy(txt);
+    }
+  }
+  function fallbackCopy(txt){
+    txt = String(txt || "").replace(/\u00AD/g, "");
+    var ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "-9999px"; ta.style.opacity = "0"; ta.style.fontSize = "16px";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try{ ta.setSelectionRange(0, txt.length); }catch(e){}
+    try{ document.execCommand("copy"); showToast("Kopyalandı"); }
+    catch(e){ showToast("Kopyalamaq alınmadı"); }
+    document.body.removeChild(ta);
+  }
+  function shareText(title, txt){
+    txt = String(txt || "").replace(/\u00AD/g, "");
+    if(window.AndroidBridge && typeof window.AndroidBridge.shareText === "function"){
+      try{ window.AndroidBridge.shareText(title || "Fətva kitabları", txt); return; }catch(e){}
+    }
+    if(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.shareText){
+      try{ window.webkit.messageHandlers.shareText.postMessage({ title: title || "Fətva kitabları", text: txt }); return; }catch(e){}
+    }
+    if(navigator.share){
+      navigator.share({ title: title, text: txt }).catch(function(e){
+        if(e && e.name !== "AbortError") copyText(txt);
+      });
+    } else {
+      copyText(txt);
+    }
+  }
+  document.addEventListener("copy", function(e){
+    var sel = window.getSelection ? window.getSelection().toString() : "";
+    if(sel && sel.indexOf("\u00AD") >= 0 && e.clipboardData){
+      e.clipboardData.setData("text/plain", sel.replace(/\u00AD/g, ""));
+      e.preventDefault();
+    }
+  });
+
+  /* ===== State ===== */
+  var state = {
+    view: "library",
+    bookId: null,
+    secId: null,
+    navStack: [],
+    pinnedBooks: (function(){ var v = sJson("sisaz_pin_books", []); return Array.isArray(v) ? v : []; })(),
+    pinnedSecs: (function(){ var v = sJson("sisaz_pin_secs", []); return Array.isArray(v) ? v : []; })(),
+    bookmarks: (function(){ var v = sJson("sisaz_bookmarks", []); return Array.isArray(v) ? v : []; })(),
+    lastRead: sJson("sisaz_last_read", null),
+    readHistory: (function(){ var v = sJson("sisaz_read_history", []); return Array.isArray(v) ? v : []; })()
+  };
+
+  /* ===== Settings ===== */
+  var THEME_COLS = {light:"#fbfaf7",sepia:"#f4ecd8",dark:"#131618",amoled:"#000000",glass:"#000000"};
+  var THEME_NAMES = {auto:"Avto",light:"Açıq",sepia:"Sepiya",dark:"Tünd",amoled:"AMOLED",glass:"Şüşə"};
+  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  var root = document.documentElement;
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+  var showTashkeel = sGet("sisaz_tashkeel", "1") !== "0";
+
+  function stripTashkeel(htmlStr){
+    return String(htmlStr||"").replace(/[ً-ٰٟۖ-ۭ]/g, "");
+  }
+
+  function isSystemDark(){
+    var ua = navigator.userAgent || "";
+    if(ua.indexOf("AppThemeDark") >= 0) return true;
+    if(ua.indexOf("AppThemeLight") >= 0) return false;
+    return Boolean(mq && mq.matches);
+  }
+  function applyTheme(m, persist){
+    if(["auto","light","sepia","dark","amoled","glass"].indexOf(m)<0) m="auto";
+    if(persist!==false) sSet("sisaz_theme", m);
+    var res = m==="auto" ? (isSystemDark() ? "dark" : "light") : m;
+    root.setAttribute("data-mode", m);
+    root.setAttribute("data-theme", res);
+    if(metaTheme) metaTheme.setAttribute("content", THEME_COLS[res]||"#fbfaf7");
+    document.getElementById("themeNameLbl").textContent = THEME_NAMES[m]||m;
+    document.querySelectorAll("[data-theme-opt]").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-theme-opt")===m);
+    });
+  }
+  function applySize(px, persist){
+    var n = Math.max(14, Math.min(30, parseInt(px,10)||19));
+    if(persist!==false) sSet("sisaz_size", String(n));
+    root.style.setProperty("--reader-size", n+"px");
+    document.getElementById("fontVal").textContent = String(n);
+    document.getElementById("fontValTop").textContent = n + " px";
+  }
+  function applyLh(val, persist){
+    var n = Math.max(1.45, Math.min(2.4, parseFloat(val)||1.9));
+    n = Math.round(n * 100) / 100;
+    if(persist!==false) sSet("sisaz_lh", String(n));
+    root.style.setProperty("--reader-lh", String(n));
+    document.getElementById("lhVal").textContent = n.toFixed(2);
+    document.getElementById("lhSlider").value = n.toFixed(2);
+  }
+  function applyFont(f, persist){
+    if(f!=="serif" && f!=="sans") f="system";
+    if(persist!==false) sSet("sisaz_font", f);
+    root.setAttribute("data-font", f);
+    document.querySelectorAll("[data-font-opt]").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-font-opt")===f);
+    });
+  }
+  function applyWidth(w, persist){
+    if(w!=="narrow" && w!=="wide") w="normal";
+    if(persist!==false) sSet("sisaz_width", w);
+    root.setAttribute("data-width", w);
+    document.querySelectorAll("[data-width-opt]").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-width-opt")===w);
+    });
+  }
+  function applyAlign(a, persist){
+    if(a==="right") a="left";
+    if(a!=="left" && a!=="justify") a="left";
+    if(persist!==false) sSet("sisaz_align", a);
+    root.setAttribute("data-align", a);
+    document.querySelectorAll("[data-align-opt]").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-align-opt")===a);
+    });
+  }
+  function applyTashkeel(on, persist, rerender){
+    showTashkeel = Boolean(on);
+    if(persist!==false) sSet("sisaz_tashkeel", showTashkeel ? "1" : "0");
+    document.getElementById("tashkeelToggle").checked = showTashkeel;
+    if(rerender && state.view === "reader"){
+      var curY = window.scrollY || 0;
+      openSection(state.bookId, state.secId, null, curY, false);
+    }
+  }
+  function applyReduceMotion(on, persist){
+    var rm = Boolean(on);
+    if(persist!==false) sSet("sisaz_rm", rm ? "1" : "0");
+    root.classList.toggle("reduce-motion", rm);
+    document.getElementById("reduceMotionToggle").checked = rm;
+  }
+
+  if(mq){
+    var onScheme = function(){ if(sGet("sisaz_theme","auto")==="auto") applyTheme("auto", false); };
+    if(mq.addEventListener) mq.addEventListener("change", onScheme);
+    else if(mq.addListener) mq.addListener(onScheme);
+  }
+  document.querySelectorAll("[data-theme-opt]").forEach(function(b){
+    b.addEventListener("click", function(){ applyTheme(b.getAttribute("data-theme-opt")); });
+  });
+  document.querySelectorAll("[data-font-opt]").forEach(function(b){
+    b.addEventListener("click", function(){ applyFont(b.getAttribute("data-font-opt")); });
+  });
+  document.querySelectorAll("[data-width-opt]").forEach(function(b){
+    b.addEventListener("click", function(){ applyWidth(b.getAttribute("data-width-opt")); });
+  });
+  document.querySelectorAll("[data-align-opt]").forEach(function(b){
+    b.addEventListener("click", function(){ applyAlign(b.getAttribute("data-align-opt")); });
+  });
+  document.getElementById("fontDec").addEventListener("click", function(){
+    applySize((parseInt(getComputedStyle(root).getPropertyValue("--reader-size"),10)||19) - 1);
+  });
+  document.getElementById("fontInc").addEventListener("click", function(){
+    applySize((parseInt(getComputedStyle(root).getPropertyValue("--reader-size"),10)||19) + 1);
+  });
+  document.getElementById("lhSlider").addEventListener("input", function(){
+    applyLh(this.value);
+  });
+  document.getElementById("tashkeelToggle").addEventListener("change", function(){
+    applyTashkeel(this.checked, true, true);
+  });
+  document.getElementById("reduceMotionToggle").addEventListener("change", function(){
+    applyReduceMotion(this.checked);
+  });
+  document.getElementById("resetSettingsBtn").addEventListener("click", function(){
+    applyTheme("auto");
+    applySize(19);
+    applyLh(1.9);
+    applyFont("system");
+    applyWidth("normal");
+    applyAlign("left");
+    applyReduceMotion(false);
+    applyTashkeel(true, true, true);
+    showToast("Ayarlar sıfırlandı");
+  });
+  document.getElementById("openSavedFromSetBtn").addEventListener("click", function(){
+    closeModals();
+    showLibrary();
+    var bmTab = document.querySelector('.lib-tab[data-libtab="bookmarks"]');
+    if(bmTab) bmTab.click();
+  });
+
+  /* ===== Modals ===== */
+  var backdrop = document.getElementById("backdrop");
+  var settingsDrawer = document.getElementById("settingsDrawer");
+  var settingsBtn = document.getElementById("settingsBtn");
+  var tocDrawer = document.getElementById("tocDrawer");
+  var searchSheet = document.getElementById("searchSheet");
+  var historySheet = document.getElementById("historySheet");
+
+  var ignoreNextPop = false;
+  function hasOpenModal(){
+    return settingsDrawer.classList.contains("open") ||
+           tocDrawer.classList.contains("open") ||
+           searchSheet.classList.contains("open") ||
+           historySheet.classList.contains("open");
+  }
+  function closeModals(fromPop){
+    var wasModal = hasOpenModal();
+    settingsDrawer.classList.remove("open"); settingsDrawer.setAttribute("aria-hidden","true");
+    settingsBtn.classList.remove("active");
+    tocDrawer.classList.remove("open"); tocDrawer.setAttribute("aria-hidden","true");
+    searchSheet.classList.remove("open"); searchSheet.setAttribute("aria-hidden","true");
+    historySheet.classList.remove("open"); historySheet.setAttribute("aria-hidden","true");
+    backdrop.classList.remove("open");
+    document.body.classList.remove("modal-lock");
+    if(!fromPop && wasModal && location.hash === "#modal"){
+      ignoreNextPop = true;
+      try{ history.back(); }catch(e){ ignoreNextPop = false; }
+    }
+  }
+  function pushModalHistory(){
+    try{
+      if(location.hash !== "#modal") history.pushState({ modal: true }, "", "#modal");
+    }catch(e){}
+  }
+  backdrop.addEventListener("click", function(){ closeModals(false); });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeModals(false); });
+
+  settingsBtn.addEventListener("click", function(){
+    var wasOpen = settingsDrawer.classList.contains("open");
+    closeModals(false);
+    if(!wasOpen){
+      requestAnimationFrame(function(){
+        settingsDrawer.classList.add("open"); settingsDrawer.setAttribute("aria-hidden","false");
+        settingsBtn.classList.add("active");
+        backdrop.classList.add("open"); document.body.classList.add("modal-lock");
+      });
+      pushModalHistory();
+    }
+  });
+  document.getElementById("settingsClose").addEventListener("click", function(){ closeModals(false); });
+
+  /* ===== Library Rendering ===== */
+  var libraryView = document.getElementById("libraryView");
+  var readerView = document.getElementById("readerView");
+  var tocBtn = document.getElementById("tocBtn");
+  var bmSecBtn = document.getElementById("bmSecBtn");
+  var headerTitle = document.getElementById("headerTitle");
+
+  function updateCounts(){
+    document.getElementById("bmTabCount").textContent = String(state.bookmarks.length);
+    document.getElementById("pinTabCount").textContent = String(state.pinnedSecs.length);
+  }
+
+  function makeBookCard(b, isPinned){
+    var el = document.createElement("div");
+    el.className = "book-card" + (isPinned ? " pinned" : "");
+    el.innerHTML =
+      '<div class="book-card-main">' +
+        '<div class="book-card-title">' + escHtml(b.t) + '</div>' +
+        '<div class="book-card-meta">' + b.n + ' bölmə</div>' +
+      '</div>' +
+      '<button type="button" class="pin-btn' + (isPinned ? ' active' : '') + '" title="' + (isPinned ? 'Bərkitməni ləğv et' : 'Kitabı bərkit') + '">' +
+        '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 17v5M9 3h6l1 7 3 2v2H5v-2l3-2z"/></svg>' +
+      '</button>';
+    el.querySelector(".book-card-main").addEventListener("click", function(){
+      openBook(b.id);
+    });
+    el.querySelector(".pin-btn").addEventListener("click", function(e){
+      e.stopPropagation();
+      var idx = state.pinnedBooks.indexOf(b.id);
+      if(idx >= 0){ state.pinnedBooks.splice(idx, 1); showToast("Kitabın bərkidilməsi ləğv edildi"); }
+      else { state.pinnedBooks.push(b.id); showToast("Kitab yuxarıda bərkidildi"); }
+      sSet("sisaz_pin_books", JSON.stringify(state.pinnedBooks));
+      renderLibrary();
+    });
+    return el;
+  }
+
+  function renderLibrary(){
+    updateCounts();
+    var pinSec = document.getElementById("pinnedBooksSection");
+    var pinGrid = document.getElementById("pinnedBooksGrid");
+    var allGrid = document.getElementById("allBooksGrid");
+    pinGrid.innerHTML = "";
+    allGrid.innerHTML = "";
+
+    var pinnedList = [];
+    var otherList = [];
+    BOOKS.forEach(function(b){
+      if(state.pinnedBooks.indexOf(b.id) >= 0) pinnedList.push(b);
+      else otherList.push(b);
+    });
+
+    pinSec.hidden = pinnedList.length === 0;
+    pinnedList.forEach(function(b){ pinGrid.appendChild(makeBookCard(b, true)); });
+    otherList.forEach(function(b){ allGrid.appendChild(makeBookCard(b, false)); });
+
+    // Resume card
+    var resCard = document.getElementById("resumeCard");
+    var resBtn = document.getElementById("resumeBtn");
+    if(state.lastRead && BOOK_MAP[state.lastRead.bid] && BOOK_MAP[state.lastRead.bid].secMap[state.lastRead.sid]){
+      var lb = BOOK_MAP[state.lastRead.bid];
+      var ls = lb.secMap[state.lastRead.sid];
+      document.getElementById("resumeTitle").textContent = lb.t + " — " + ls.t;
+      resBtn.hidden = false;
+      resCard.classList.add("show");
+    } else if(state.readHistory.length > 0){
+      document.getElementById("resumeTitle").textContent = "Oxuma tarixçəsi (" + state.readHistory.length + ")";
+      resBtn.hidden = true;
+      resCard.classList.add("show");
+    } else {
+      resCard.classList.remove("show");
+    }
+
+    renderSavedLists();
+  }
+
+  function renderSavedLists(){
+    var bmListEl = document.getElementById("bookmarksList");
+    bmListEl.innerHTML = "";
+    if(!state.bookmarks.length){
+      bmListEl.innerHTML = '<div class="empty-box">Hələ seçilmiş yoxdur. İstənilən bölməni və ya məsələni sonra qayıtmaq üçün saxlaya bilərsiniz.</div>';
+    } else {
+      state.bookmarks.slice().reverse().forEach(function(bm, revIdx){
+        var realIdx = state.bookmarks.length - 1 - revIdx;
+        var b = BOOK_MAP[bm.bid];
+        var s = b && b.secMap[bm.sid];
+        if(!b || !s) return;
+        var item = document.createElement("div");
+        item.className = "saved-item";
+        item.innerHTML =
+          '<div class="saved-item-main">' +
+            '<div class="saved-item-book">' + escHtml(b.t) + '</div>' +
+            '<div class="saved-item-title">' + escHtml(s.t) + '</div>' +
+            (bm.snip ? '<div class="saved-item-snip">' + escHtml(bm.snip) + '</div>' : '') +
+          '</div>' +
+          '<button type="button" class="del-btn" title="Sil">✕</button>';
+        item.querySelector(".saved-item-main").addEventListener("click", function(){
+          openSection(bm.bid, bm.sid, bm.pIdx !== undefined ? bm.pIdx : null);
+        });
+        item.querySelector(".del-btn").addEventListener("click", function(){
+          state.bookmarks.splice(realIdx, 1);
+          sSet("sisaz_bookmarks", JSON.stringify(state.bookmarks));
+          renderSavedLists();
+          updateCounts();
+          syncReaderButtons();
+        });
+        bmListEl.appendChild(item);
+      });
+    }
+
+    var pinListEl = document.getElementById("pinnedSecsList");
+    pinListEl.innerHTML = "";
+    if(!state.pinnedSecs.length){
+      pinListEl.innerHTML = '<div class="empty-box">Bərkidilmiş bölmə yoxdur. Bölmənin içində «Bərkit» düyməsini basın.</div>';
+    } else {
+      state.pinnedSecs.slice().reverse().forEach(function(ps, revIdx){
+        var realIdx = state.pinnedSecs.length - 1 - revIdx;
+        var b = BOOK_MAP[ps.bid];
+        var s = b && b.secMap[ps.sid];
+        if(!b || !s) return;
+        var item = document.createElement("div");
+        item.className = "saved-item";
+        item.innerHTML =
+          '<div class="saved-item-main">' +
+            '<div class="saved-item-book"><svg viewBox="0 0 24 24" width="13" height="13" style="vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true"><path d="M12 17v5M9 3h6l1 7 3 2v2H5v-2l3-2z"/></svg> ' + escHtml(b.t) + '</div>' +
+            '<div class="saved-item-title">' + escHtml(s.t) + '</div>' +
+          '</div>' +
+          '<button type="button" class="del-btn" title="Bərkitməni sil">✕</button>';
+        item.querySelector(".saved-item-main").addEventListener("click", function(){
+          openSection(ps.bid, ps.sid);
+        });
+        item.querySelector(".del-btn").addEventListener("click", function(){
+          state.pinnedSecs.splice(realIdx, 1);
+          sSet("sisaz_pin_secs", JSON.stringify(state.pinnedSecs));
+          renderSavedLists();
+          updateCounts();
+          syncReaderButtons();
+        });
+        pinListEl.appendChild(item);
+      });
+    }
+  }
+
+  document.querySelectorAll(".lib-tab").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      var t = tab.getAttribute("data-libtab");
+      document.querySelectorAll(".lib-tab").forEach(function(x){ x.classList.toggle("active", x===tab); });
+      document.getElementById("tabBooks").hidden = t !== "books";
+      document.getElementById("tabBookmarks").hidden = t !== "bookmarks";
+      document.getElementById("tabPinned").hidden = t !== "pinned";
+    });
+  });
+
+  function pushReadHistory(bid, sid, bookTitle, secTitle, y){
+    if(!bid || !sid) return;
+    var id = String(bid) + ":" + String(sid);
+    var prev = state.readHistory.find(function(x){ return x.id === id; });
+    var pinned = prev ? !!prev.pinned : false;
+    state.readHistory = state.readHistory.filter(function(x){ return x.id !== id; });
+    state.readHistory.unshift({
+      id: id,
+      bid: String(bid),
+      sid: String(sid),
+      bookTitle: bookTitle || "",
+      secTitle: secTitle || "",
+      y: typeof y === "number" ? y : (prev ? (prev.y || 0) : 0),
+      pinned: pinned,
+      updatedAt: Date.now()
+    });
+    if(state.readHistory.length > 60){
+      var keptPin = state.readHistory.filter(function(x){ return !!x.pinned; });
+      var keptRest = state.readHistory.filter(function(x){ return !x.pinned; }).slice(0, Math.max(10, 60 - keptPin.length));
+      state.readHistory = keptPin.concat(keptRest).sort(function(a, b){ return (b.updatedAt || 0) - (a.updatedAt || 0); });
+    }
+    sSet("sisaz_read_history", JSON.stringify(state.readHistory));
+  }
+
+  function renderReadHistory(){
+    var listEl = document.getElementById("historyList");
+    if(!listEl) return;
+    var list = state.readHistory.slice().sort(function(a, b){
+      if(!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+      return (b.updatedAt || 0) - (a.updatedAt || 0);
+    });
+    listEl.innerHTML = "";
+    if(!list.length){
+      listEl.innerHTML = '<div class="empty-box">Oxuma tarixçəsi hazırda boşdur.</div>';
+      return;
+    }
+    list.forEach(function(item){
+      var b = BOOK_MAP[item.bid];
+      var s = b && b.secMap && b.secMap[item.sid];
+      var row = document.createElement("div");
+      row.className = "hist-row";
+      var info = document.createElement("div");
+      info.className = "hist-info";
+      var t = document.createElement("div");
+      t.className = "hist-title";
+      t.textContent = (s ? s.t : item.secTitle) || ("Bölmə " + item.sid);
+      var sub = document.createElement("div");
+      sub.className = "hist-sub";
+      sub.textContent = (b ? b.t : item.bookTitle) || "";
+      info.appendChild(t);
+      info.appendChild(sub);
+      info.addEventListener("click", function(){
+        closeModals(false);
+        openSection(item.bid, item.sid, null, item.y || 0);
+      });
+      var pinBtn = document.createElement("button");
+      pinBtn.type = "button";
+      pinBtn.className = "hist-pin-btn" + (item.pinned ? " pinned" : "");
+      pinBtn.textContent = item.pinned ? "Sabitlənib" : "Sabitlə";
+      pinBtn.addEventListener("click", function(){
+        item.pinned = !item.pinned;
+        sSet("sisaz_read_history", JSON.stringify(state.readHistory));
+        renderReadHistory();
+      });
+      var delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "hist-del-btn";
+      delBtn.title = "Sil";
+      delBtn.textContent = "✕";
+      delBtn.addEventListener("click", function(){
+        state.readHistory = state.readHistory.filter(function(x){ return x.id !== item.id; });
+        sSet("sisaz_read_history", JSON.stringify(state.readHistory));
+        renderReadHistory();
+        if(state.view === "library") renderLibrary();
+      });
+      row.appendChild(info);
+      row.appendChild(pinBtn);
+      row.appendChild(delBtn);
+      listEl.appendChild(row);
+    });
+  }
+
+  document.getElementById("resumeBtn").addEventListener("click", function(){
+    if(state.lastRead) openSection(state.lastRead.bid, state.lastRead.sid, null, state.lastRead.y || 0);
+  });
+  document.getElementById("resumeHistBtn").addEventListener("click", function(){
+    if(!state.readHistory.length && state.lastRead && BOOK_MAP[state.lastRead.bid]){
+      var lb = BOOK_MAP[state.lastRead.bid];
+      var ls = lb.secMap[state.lastRead.sid];
+      if(ls) pushReadHistory(lb.id, ls.id, lb.t, ls.t, state.lastRead.y || 0);
+    }
+    closeModals(false);
+    renderReadHistory();
+    requestAnimationFrame(function(){
+      historySheet.classList.add("open");
+      historySheet.setAttribute("aria-hidden", "false");
+      backdrop.classList.add("open");
+      document.body.classList.add("modal-lock");
+    });
+    pushModalHistory();
+  });
+  document.getElementById("historyClose").addEventListener("click", function(){ closeModals(false); });
+  document.getElementById("clearUnpinnedHistBtn").addEventListener("click", function(){
+    state.readHistory = state.readHistory.filter(function(x){ return !!x.pinned; });
+    sSet("sisaz_read_history", JSON.stringify(state.readHistory));
+    renderReadHistory();
+    if(state.view === "library") renderLibrary();
+  });
+  (function(){
+    var rc = document.getElementById("resumeCard");
+    function dismissResume(dir){
+      rc.style.transform = "translateX(" + (dir || 120) + "px)";
+      rc.style.opacity = "0";
+      state.lastRead = null;
+      sSet("sisaz_last_read", "null");
+      setTimeout(function(){
+        rc.style.transform = "";
+        rc.style.opacity = "";
+        renderLibrary();
+      }, 220);
+    }
+    var sx = 0, sy = 0, dx = 0, dragging = false, horiz = false;
+    rc.addEventListener("touchstart", function(e){
+      if(e.touches.length !== 1) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; dragging = true; horiz = false;
+      rc.style.transition = "none";
+    }, { passive: true });
+    rc.addEventListener("touchmove", function(e){
+      if(!dragging || e.touches.length !== 1) return;
+      var curX = e.touches[0].clientX - sx;
+      var curY = e.touches[0].clientY - sy;
+      if(!horiz && Math.abs(curX) > 8 && Math.abs(curX) > Math.abs(curY)) horiz = true;
+      if(horiz){
+        if(e.cancelable) e.preventDefault();
+        dx = curX;
+        rc.style.transform = "translateX(" + dx + "px)";
+        rc.style.opacity = String(Math.max(0.2, 1 - Math.abs(dx) / 180));
+      }
+    }, { passive: false });
+    function endSwipe(){
+      if(!dragging) return;
+      dragging = false;
+      rc.style.transition = "transform .22s ease, opacity .22s ease";
+      if(Math.abs(dx) > 55){
+        dismissResume(dx > 0 ? 280 : -280);
+      } else {
+        rc.style.transform = "";
+        rc.style.opacity = "";
+      }
+    }
+    rc.addEventListener("touchend", endSwipe, { passive: true });
+    rc.addEventListener("touchcancel", endSwipe, { passive: true });
+  })();
+
+  /* ===== Reader & Navigation ===== */
+  function setHashSafe(h, push){
+    try{
+      if(push) history.pushState(null, "", h);
+      else history.replaceState(null, "", h);
+    }catch(e){}
+  }
+
+  var libScrollY = 0;
+  function showLibrary(pushHash){
+    var selBarEl = document.getElementById("selCopyBar");
+    if(selBarEl) selBarEl.hidden = true;
+    state.view = "library";
+    document.body.classList.remove("in-reader");
+    state.navStack = [];
+    libraryView.classList.add("view-entering");
+    libraryView.hidden = false;
+    readerView.hidden = true;
+    settingsBtn.hidden = false;
+    tocBtn.hidden = true;
+    bmSecBtn.hidden = true;
+    headerTitle.textContent = "Fətva kitabları";
+    document.getElementById("progressBar").style.width = "0%";
+    renderLibrary();
+    window.scrollTo(0, libScrollY || 0);
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ libraryView.classList.remove("view-entering"); });
+    });
+    if(pushHash !== false) setHashSafe("#home", false);
+  }
+
+  function openBook(bid){
+    if(state.view === "library") libScrollY = window.scrollY || window.pageYOffset || 0;
+    var b = BOOK_MAP[bid];
+    if(!b || !b.s.length) return;
+    openSection(bid, b.s[0].id);
+  }
+
+  function isSecBookmarked(bid, sid){
+    return state.bookmarks.some(function(x){ return x.bid===bid && x.sid===sid && x.pIdx===undefined; });
+  }
+  function isSecPinned(bid, sid){
+    return state.pinnedSecs.some(function(x){ return x.bid===bid && x.sid===sid; });
+  }
+
+  function syncReaderButtons(){
+    if(state.view !== "reader") return;
+    var bm = isSecBookmarked(state.bookId, state.secId);
+    var pin = isSecPinned(state.bookId, state.secId);
+    bmSecBtn.classList.toggle("active", bm);
+    document.getElementById("bmSecChip").classList.toggle("active", bm);
+    document.getElementById("pinSecBtn").classList.toggle("active", pin);
+  }
+
+  function encTextFrag(str){
+    return encodeURIComponent(str).replace(/-/g, "%2D");
+  }
+  function countOcc(hay, needle){
+    if(!needle) return 0;
+    var c = 0, p = 0;
+    while((p = hay.indexOf(needle, p)) !== -1){ c++; p += needle.length; if(c > 1) return c; }
+    return c;
+  }
+  var AZ_VOWEL = /[aeəiıoöuüâîûAEƏİIOÖUÜÂÎÛ]/;
+  var AZ_WORD_RE = /[A-Za-zƏəĞğİıÖöŞşÜüÇçÂâÎîÛû]{6,}/g;
+  function hyphenateAzWord(w){
+    var vs = [], i;
+    for(i = 0; i < w.length; i++) if(AZ_VOWEL.test(w.charAt(i))) vs.push(i);
+    if(vs.length < 2) return w;
+    var cuts = [];
+    for(var k = 0; k < vs.length - 1; k++){
+      var v1 = vs[k], v2 = vs[k + 1], gap = v2 - v1 - 1, cut;
+      if(gap === 0) cut = v2;
+      else if(gap === 1) cut = v1 + 1;
+      else if(gap === 2) cut = v1 + 2;
+      else cut = v2 - 1;
+      if(cut >= 2 && (w.length - cut) >= 2) cuts.push(cut);
+    }
+    if(!cuts.length) return w;
+    var out = "", prev = 0;
+    for(i = 0; i < cuts.length; i++){ out += w.slice(prev, cuts[i]) + "\u00AD"; prev = cuts[i]; }
+    return out + w.slice(prev);
+  }
+  function hyphenateAzInElement(rootEl){
+    if(!rootEl || !document.createTreeWalker) return;
+    var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null);
+    var nodes = [], n;
+    while((n = walker.nextNode())){
+      if(!n.nodeValue || n.nodeValue.length < 6) continue;
+      var el = n.parentElement;
+      if(!el) continue;
+      if(el.closest("a,button,.p-tools,.masala-tag,.sub-head,.fn-ref-link,.fn-back-btn,script,style")) continue;
+      nodes.push(n);
+    }
+    for(var j = 0; j < nodes.length; j++){
+      var v = nodes[j].nodeValue;
+      var nv = v.replace(AZ_WORD_RE, hyphenateAzWord);
+      if(nv !== v) nodes[j].nodeValue = nv;
+    }
+  }
+
+  function buildTextFragmentUrl(baseUrl, text, pageText){
+    var clean = String(text || "").replace(/[\u00AD\u200c\u200d\u200e\u200f\ufeff]/g, "").trim();
+    if(!clean) return baseUrl;
+    var lines = clean.split(/\r?\n+/).map(function(l){ return l.replace(/\s+/g, " ").trim(); }).filter(Boolean);
+    if(!lines.length) return baseUrl;
+    var firstWords = lines[0].split(" ").filter(Boolean);
+    var lastWords = lines[lines.length - 1].split(" ").filter(Boolean);
+    if(lines.length === 1 && firstWords.length <= 4){
+      return baseUrl + "#:~:text=" + encTextFrag(lines[0]);
+    }
+    var hay = String(pageText || "").replace(/[\u00AD\u200c\u200d\u200e\u200f\ufeff]/g, "").replace(/\s+/g, " ");
+    var selFlat = lines.join(" ");
+
+    // Shortest unique start (2..5 words)
+    var startFrag = firstWords.slice(0, Math.min(2, firstWords.length)).join(" ");
+    for(var k = 2; k <= Math.min(5, firstWords.length); k++){
+      var cand = firstWords.slice(0, k).join(" ");
+      startFrag = cand;
+      if(hay && countOcc(hay, cand) === 1) break;
+    }
+
+    // Shortest unique end inside selected text (2..5 words)
+    var endFrag = lastWords.slice(Math.max(0, lastWords.length - 2)).join(" ");
+    for(var m = 2; m <= Math.min(5, lastWords.length); m++){
+      var ecand = lastWords.slice(Math.max(0, lastWords.length - m)).join(" ");
+      endFrag = ecand;
+      if(countOcc(selFlat, ecand) === 1) break;
+    }
+
+    if(!startFrag) return baseUrl;
+    if(!endFrag || endFrag === startFrag){
+      return baseUrl + "#:~:text=" + encTextFrag(startFrag);
+    }
+    return baseUrl + "#:~:text=" + encTextFrag(startFrag) + "," + encTextFrag(endFrag);
+  }
+  function getBaseSourceUrl(bid, sid, cardEl){
+    var qid = cardEl ? cardEl.getAttribute("data-qid") : null;
+    if(qid) return "https://www.sistani.org/azari/qa/" + qid + "/";
+    if(bid === "qa") return "https://www.sistani.org/azari/qa/" + sid + "/";
+    return "https://www.sistani.org/azari/book/" + bid + "/" + sid + "/";
+  }
+
+  function openSection(bid, sid, targetPIdx, scrollYVal, pushHash, highlightQuery){
+    var selBarEl = document.getElementById("selCopyBar");
+    if(selBarEl) selBarEl.hidden = true;
+    var b = BOOK_MAP[bid];
+    var s = b && b.secMap[sid];
+    if(!b || !s) return;
+    if(!b._loaded){
+      showToast("Kitab yüklənir...");
+      ensureBookLoaded(bid, function(loaded){
+        if(loaded && loaded._loaded) openSection(bid, sid, targetPIdx, scrollYVal, pushHash, highlightQuery);
+      });
+      return;
+    }
+
+    var prevView = state.view;
+    var prevBook = state.bookId;
+    var prevSec = state.secId;
+    if(pushHash !== false){
+      if(prevView === "library"){
+        state.navStack.push({ view: "library" });
+      } else if(prevView === "reader" && (prevBook !== bid || prevSec !== sid)){
+        state.navStack.push({ view: "reader", bid: prevBook, sid: prevSec, y: window.scrollY || 0 });
+      }
+    }
+    state.view = "reader";
+    document.body.classList.add("in-reader");
+    state.bookId = bid;
+    state.secId = sid;
+
+    libraryView.hidden = true;
+    readerView.classList.add("view-entering");
+    readerView.hidden = false;
+    settingsBtn.hidden = true;
+    tocBtn.hidden = false;
+    bmSecBtn.hidden = true;
+
+    headerTitle.textContent = b.t;
+    document.getElementById("crumbBook").textContent = b.t;
+    document.getElementById("secTitle").textContent = s.t;
+
+    var clearBar = document.getElementById("clearHitsBar");
+    clearBar.classList.remove("show");
+
+    var secBody = document.getElementById("secBody");
+    secBody.innerHTML = showTashkeel ? s.b : stripTashkeel(s.b);
+
+    // Move trailing section subheadings from the end of a masala-card into the top of the next masala-card
+    var allCards = Array.from(secBody.querySelectorAll(".masala-card"));
+    for(var ci = 0; ci < allCards.length - 1; ci++){
+      var curCard = allCards[ci];
+      var nextCard = allCards[ci + 1];
+      if(curCard.nextElementSibling !== nextCard) continue;
+      var moved = [];
+      while(curCard.querySelectorAll("p").length > 1){
+        var psList = curCard.querySelectorAll("p");
+        var lastP = psList[psList.length - 1];
+        var lt = (lastP.textContent || "").replace(/\s+/g, " ").trim();
+        if(!lt){
+          lastP.remove();
+          continue;
+        }
+        // Heuristic: short heading/subheading (< 105 chars), does not end with sentence punctuation (., ?, !, ;, », ”)
+        // and does not start with "Məsələ" or "Cavab:" or "Sual:"
+        if(lt.length < 105 && !/[.?!;»”"]$/.test(lt) && !/^(Məsələ|Cavab|Sual)\b/i.test(lt)){
+          lastP.classList.add("sub-head");
+          moved.unshift(lastP);
+          curCard.removeChild(lastP);
+        } else {
+          break;
+        }
+      }
+      if(moved.length){
+        var firstChild = nextCard.firstChild;
+        moved.forEach(function(mp){
+          nextCard.insertBefore(mp, firstChild);
+        });
+      }
+    }
+
+    // Index all paragraphs for search/bookmark anchoring, and attach tools to each full masala-card
+    var paras = secBody.querySelectorAll("p");
+    paras.forEach(function(p, idx){
+      p.setAttribute("data-pidx", String(idx));
+      if((p.textContent || "").trim().length < 75) p.classList.add("short-p");
+    });
+
+    secBody.querySelectorAll(".masala-card").forEach(function(card){
+      var firstP = card.querySelector("p");
+      var idx = firstP ? parseInt(firstP.getAttribute("data-pidx"), 10) : 0;
+      var pureText = Array.from(card.querySelectorAll("p"))
+        .map(function(p){ return (p.textContent || "").replace(/\s+/g," ").trim(); })
+        .filter(Boolean)
+        .join("\n\n");
+      var tools = document.createElement("div");
+      tools.className = "p-tools";
+      var isSaved = state.bookmarks.some(function(x){ return x.bid===bid && x.sid===sid && x.pIdx===idx; });
+      tools.innerHTML =
+        '<button type="button" class="p-tool-btn p-bm' + (isSaved?' active':'') + '">★ ' + (isSaved?'Saxlanıb':'Saxla') + '</button>' +
+        '<button type="button" class="p-tool-btn p-copy">Kopyala</button>' +
+        '<button type="button" class="p-tool-btn p-share">Paylaş</button>';
+      tools.querySelector(".p-bm").addEventListener("click", function(ev){
+        var btn = ev.currentTarget;
+        var found = -1;
+        for(var k=0;k<state.bookmarks.length;k++){
+          if(state.bookmarks[k].bid===bid && state.bookmarks[k].sid===sid && state.bookmarks[k].pIdx===idx){ found=k; break; }
+        }
+        if(found>=0){
+          state.bookmarks.splice(found, 1);
+          btn.classList.remove("active"); btn.textContent = "★ Saxla";
+          showToast("Seçilmişlərdən silindi");
+        } else {
+          state.bookmarks.push({ bid: bid, sid: sid, pIdx: idx, snip: pureText.slice(0,120) });
+          btn.classList.add("active"); btn.textContent = "★ Saxlanıb";
+          showToast("Məsələ seçilmişlərə əlavə edildi");
+        }
+        sSet("sisaz_bookmarks", JSON.stringify(state.bookmarks));
+        updateCounts();
+      });
+      function buildCardLink(){
+        var baseUrl = getBaseSourceUrl(bid, sid, card);
+        return buildTextFragmentUrl(baseUrl, pureText, secBody.textContent || "");
+      }
+      tools.querySelector(".p-copy").addEventListener("click", function(){
+        copyText(pureText + "\n\nMənbə: " + b.t + " › " + s.t + "\n\n" + buildCardLink());
+      });
+      tools.querySelector(".p-share").addEventListener("click", function(){
+        shareText(s.t, pureText + "\n\nMənbə: " + b.t + " › " + s.t + "\n\n" + buildCardLink());
+      });
+      card.appendChild(tools);
+    });
+
+    // Footnotes (interactive jump + highlight + return for all book formats)
+    var fnBox = document.getElementById("secFnBox");
+    var fnBody = document.getElementById("secFnBody");
+    if(s.f && s.f.trim()){
+      var rawFnHtml = showTashkeel ? s.f : stripTashkeel(s.f);
+      var fnNums = {};
+
+      if(rawFnHtml.indexOf("fn-num") !== -1){
+        // Format A: <span class="fn-num">[1]</span> ... (Books 25245, 25246)
+        fnBody.innerHTML = rawFnHtml;
+        var numSpans = fnBody.querySelectorAll(".fn-num");
+        numSpans.forEach(function(sp){
+          var mNum = (sp.textContent || "").match(/\d+/);
+          if(!mNum) return;
+          var n = mNum[0];
+          fnNums[n] = true;
+          var wrap = sp.closest("p") || sp.parentElement;
+          if(wrap && wrap !== fnBody){
+            wrap.classList.add("fn-entry");
+            wrap.id = "fn_item_" + n;
+            var backB = document.createElement("button");
+            backB.type = "button";
+            backB.className = "fn-back-btn";
+            backB.setAttribute("data-fn-back", n);
+            backB.textContent = "↩ Qayıt";
+            wrap.appendChild(backB);
+          } else {
+            sp.id = "fn_item_" + n;
+            var backB2 = document.createElement("button");
+            backB2.type = "button";
+            backB2.className = "fn-back-btn";
+            backB2.setAttribute("data-fn-back", n);
+            backB2.textContent = "↩ Qayıt";
+            sp.insertAdjacentElement("afterend", backB2);
+          }
+        });
+      } else {
+        // Format B: (1) text<br>\n(2) text... (Books 25262, 25685)
+        var fnClean = rawFnHtml.replace(/<br\s*\/?>/gi, "\n");
+        var reFn = /(?:^|\n)\s*\((\d+)\)\s*/g;
+        var matches = [];
+        var fm;
+        while((fm = reFn.exec(fnClean)) !== null){
+          matches.push({ num: fm[1], start: fm.index, bodyStart: fm.index + fm[0].length });
+        }
+        if(matches.length){
+          fnBody.innerHTML = "";
+          for(var fi = 0; fi < matches.length; fi++){
+            var numStr = matches[fi].num;
+            fnNums[numStr] = true;
+            var endPos = (fi + 1 < matches.length) ? matches[fi + 1].start : fnClean.length;
+            var itemTxt = fnClean.slice(matches[fi].bodyStart, endPos).replace(/\n+/g, "<br>").trim();
+            var entryDiv = document.createElement("div");
+            entryDiv.className = "fn-entry";
+            entryDiv.id = "fn_item_" + numStr;
+            entryDiv.innerHTML =
+              '<span class="fn-num">(' + numStr + ')</span> ' + itemTxt +
+              ' <button type="button" class="fn-back-btn" data-fn-back="' + numStr + '">↩ Qayıt</button>';
+            fnBody.appendChild(entryDiv);
+          }
+        } else {
+          fnBody.innerHTML = rawFnHtml;
+        }
+      }
+
+      // Wire existing <a href="#_ftnN"> anchors in secBody
+      secBody.querySelectorAll('a[href^="#_ftn"]').forEach(function(a){
+        var mN = (a.getAttribute("href") || "").match(/\d+/);
+        if(!mN) return;
+        var n = mN[0];
+        a.classList.add("fn-ref-link");
+        a.setAttribute("data-fn-num", n);
+        if(!document.getElementById("fn_ref_" + n)) a.id = "fn_ref_" + n;
+      });
+
+      // Convert plain (N) markers in secBody text nodes into clickable links when N exists in fnNums
+      if(Object.keys(fnNums).length){
+        var fnWalker = document.createTreeWalker(secBody, NodeFilter.SHOW_TEXT, null);
+        var textNodes = [];
+        var tn;
+        while((tn = fnWalker.nextNode())){
+          if(tn.parentElement && (tn.parentElement.closest(".p-tools") || tn.parentElement.closest(".fn-ref-link") || tn.parentElement.closest("a"))) continue;
+          if(/\(\d+\)/.test(tn.nodeValue)) textNodes.push(tn);
+        }
+        textNodes.forEach(function(node){
+          var val = node.nodeValue;
+          var reMarker = /\((\d+)\)/g;
+          var lastIdx = 0;
+          var changed = false;
+          var frag = document.createDocumentFragment();
+          var mm;
+          while((mm = reMarker.exec(val)) !== null){
+            var n = mm[1];
+            if(!fnNums[n]) continue;
+            changed = true;
+            if(mm.index > lastIdx) frag.appendChild(document.createTextNode(val.slice(lastIdx, mm.index)));
+            var link = document.createElement("a");
+            link.href = "#fn_item_" + n;
+            link.className = "fn-ref-link";
+            link.setAttribute("data-fn-num", n);
+            if(!document.getElementById("fn_ref_" + n)) link.id = "fn_ref_" + n;
+            link.textContent = "(" + n + ")";
+            frag.appendChild(link);
+            lastIdx = mm.index + mm[0].length;
+          }
+          if(changed){
+            if(lastIdx < val.length) frag.appendChild(document.createTextNode(val.slice(lastIdx)));
+            node.parentNode.replaceChild(frag, node);
+          }
+        });
+      }
+
+      fnBox.hidden = false;
+    } else {
+      fnBox.hidden = true;
+      fnBody.innerHTML = "";
+    }
+
+    // Apply Azerbaijani soft-hyphenation for clean justified alignment (Eninə)
+    hyphenateAzInElement(secBody);
+    if(!fnBox.hidden) hyphenateAzInElement(fnBody);
+
+    // Prev / Next buttons
+    var prevBtn = document.getElementById("prevSecBtn");
+    var nextBtn = document.getElementById("nextSecBtn");
+    if(s.idx > 0){
+      var ps = b.s[s.idx - 1];
+      prevBtn.disabled = false;
+      document.getElementById("prevSecLbl").textContent = ps.t;
+      prevBtn.onclick = function(){ openSection(bid, ps.id); };
+    } else {
+      prevBtn.disabled = true;
+      document.getElementById("prevSecLbl").textContent = "";
+    }
+    if(s.idx < b.s.length - 1){
+      var ns = b.s[s.idx + 1];
+      nextBtn.disabled = false;
+      document.getElementById("nextSecLbl").textContent = ns.t;
+      nextBtn.onclick = function(){ openSection(bid, ns.id); };
+    } else {
+      nextBtn.disabled = true;
+      document.getElementById("nextSecLbl").textContent = "";
+    }
+
+    // Build TOC drawer for current book
+    renderBookToc(b, sid);
+    syncReaderButtons();
+
+    // Update lastRead
+    state.lastRead = { bid: bid, sid: sid, y: 0 };
+    sSet("sisaz_last_read", JSON.stringify(state.lastRead));
+    pushReadHistory(bid, sid, b.t, s.t, typeof scrollYVal === "number" ? scrollYVal : 0);
+
+    if(pushHash !== false){
+      var newHash = "#book=" + bid + "&sec=" + sid;
+      if(location.hash !== newHash){
+        setHashSafe(newHash, true);
+      }
+    }
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ readerView.classList.remove("view-entering"); });
+    });
+
+    if(highlightQuery){
+      var qNorm = normAr(highlightQuery);
+      if(qNorm.length >= 2){
+        var walker = document.createTreeWalker(secBody, NodeFilter.SHOW_TEXT, null);
+        var textNodes = [];
+        var tn;
+        while((tn = walker.nextNode())){
+          if(tn.parentElement && !tn.parentElement.closest(".p-tools")) textNodes.push(tn);
+        }
+        var firstPrimaryEl = null;
+        var hitCount = 0;
+        textNodes.forEach(function(node){
+          var pParent = node.parentElement ? node.parentElement.closest("p[data-pidx]") : null;
+          var isTargetP = pParent && String(targetPIdx) === pParent.getAttribute("data-pidx");
+          var res = highlightTextNode(node, qNorm, isTargetP && !firstPrimaryEl);
+          if(res){
+            hitCount += res.frag.querySelectorAll("mark.search-hit").length;
+            if(isTargetP && !firstPrimaryEl && res.firstMark) firstPrimaryEl = res.firstMark;
+            node.parentNode.replaceChild(res.frag, node);
+          }
+        });
+        if(hitCount > 0){
+          document.getElementById("clearHitsLbl").textContent = "Vurğulandı: «" + highlightQuery + "» (" + hitCount + ")";
+          clearBar.classList.add("show");
+        }
+        if(firstPrimaryEl){
+          setTimeout(function(){
+            firstPrimaryEl.scrollIntoView({ behavior: "auto", block: "center" });
+          }, 30);
+          return;
+        }
+      }
+    }
+
+    if(targetPIdx !== null && targetPIdx !== undefined){
+      var pEl = secBody.querySelector('p[data-pidx="' + targetPIdx + '"]');
+      if(pEl){
+        setTimeout(function(){
+          pEl.scrollIntoView({ behavior: "auto", block: "center" });
+          pEl.classList.add("hit-flash");
+          setTimeout(function(){ pEl.classList.remove("hit-flash"); }, 1600);
+        }, 30);
+        return;
+      }
+    }
+    window.scrollTo(0, scrollYVal || 0);
+  }
+
+  document.getElementById("clearHitsBtn").addEventListener("click", function(){
+    document.querySelectorAll("#secBody mark.search-hit").forEach(function(mk){
+      mk.replaceWith(document.createTextNode(mk.textContent));
+    });
+    document.getElementById("secBody").normalize();
+    document.getElementById("clearHitsBar").classList.remove("show");
+  });
+
+  function renderBookToc(b, activeSid){
+    document.getElementById("drawerBookTitle").textContent = b.t;
+    var body = document.getElementById("drawerBody");
+    body.innerHTML = "<ul>" + b.toc + "</ul>";
+    body.querySelectorAll("a.toc-sec-link").forEach(function(a){
+      var sid = a.getAttribute("data-sid");
+      a.classList.toggle("active", sid === activeSid);
+      a.addEventListener("click", function(e){
+        e.preventDefault();
+        closeModals();
+        openSection(b.id, sid);
+      });
+    });
+    document.getElementById("tocFilterInput").value = "";
+    var tfc = document.getElementById("tocFilterClear");
+    if(tfc) tfc.hidden = true;
+  }
+
+  var tocFilterInp = document.getElementById("tocFilterInput");
+  var tocFilterClear = document.getElementById("tocFilterClear");
+  function applyTocFilter(){
+    var val = tocFilterInp.value;
+    if(tocFilterClear) tocFilterClear.hidden = !val;
+    var q = normAr(val);
+    var links = document.querySelectorAll("#drawerBody li");
+    links.forEach(function(li){
+      if(!q){ li.style.display = ""; return; }
+      var txt = normAr(li.textContent);
+      li.style.display = txt.indexOf(q) >= 0 ? "" : "none";
+    });
+  }
+  tocFilterInp.addEventListener("input", applyTocFilter);
+  if(tocFilterClear){
+    tocFilterClear.addEventListener("click", function(){
+      tocFilterInp.value = "";
+      applyTocFilter();
+    });
+  }
+
+  function openDrawer(){
+    if(window.innerWidth >= 1024 && document.body.classList.contains("in-reader")){
+      closeModals(false);
+      document.body.classList.toggle("toc-collapsed");
+      return;
+    }
+    closeModals(false);
+    requestAnimationFrame(function(){
+      tocDrawer.classList.add("open"); tocDrawer.setAttribute("aria-hidden","false");
+      backdrop.classList.add("open"); document.body.classList.add("modal-lock");
+    });
+    pushModalHistory();
+    var act = tocDrawer.querySelector("a.toc-sec-link.active");
+    if(act) setTimeout(function(){ act.scrollIntoView({ block: "center", behavior: "auto" }); }, 40);
+  }
+  tocBtn.addEventListener("click", openDrawer);
+  headerTitle.addEventListener("click", function(){
+    if(state.view === "reader") openDrawer();
+  });
+  document.getElementById("drawerClose").addEventListener("click", function(){
+    if(window.innerWidth >= 1024 && document.body.classList.contains("in-reader")){
+      document.body.classList.add("toc-collapsed");
+    }
+    closeModals(false);
+  });
+  var wasDocked608 = false;
+  window.addEventListener("resize", function(){
+    var docked = window.innerWidth >= 1024 && document.body.classList.contains("in-reader") && !document.body.classList.contains("toc-collapsed");
+    if(docked && !wasDocked608 && tocDrawer.classList.contains("open")){
+      closeModals(false);
+    }
+    wasDocked608 = docked;
+  });
+  document.getElementById("crumbHome").addEventListener("click", function(e){ e.preventDefault(); showLibrary(); });
+
+  /* ===== Section Actions (Pin / Bookmark / Copy / Share) ===== */
+  function toggleSectionBookmark(){
+    if(state.view !== "reader") return;
+    var idx = -1;
+    for(var i=0;i<state.bookmarks.length;i++){
+      if(state.bookmarks[i].bid===state.bookId && state.bookmarks[i].sid===state.secId && state.bookmarks[i].pIdx===undefined){ idx=i; break; }
+    }
+    if(idx>=0){
+      state.bookmarks.splice(idx, 1);
+      showToast("Seçilmişlərdən silindi");
+    } else {
+      state.bookmarks.push({ bid: state.bookId, sid: state.secId });
+      showToast("Bölmə seçilmişlərə əlavə edildi");
+    }
+    sSet("sisaz_bookmarks", JSON.stringify(state.bookmarks));
+    updateCounts();
+    syncReaderButtons();
+  }
+  bmSecBtn.addEventListener("click", toggleSectionBookmark);
+  document.getElementById("bmSecChip").addEventListener("click", toggleSectionBookmark);
+
+  document.getElementById("pinSecBtn").addEventListener("click", function(){
+    if(state.view !== "reader") return;
+    var idx = -1;
+    for(var i=0;i<state.pinnedSecs.length;i++){
+      if(state.pinnedSecs[i].bid===state.bookId && state.pinnedSecs[i].sid===state.secId){ idx=i; break; }
+    }
+    if(idx>=0){
+      state.pinnedSecs.splice(idx, 1);
+      showToast("Bərkitmə ləğv edildi");
+    } else {
+      state.pinnedSecs.push({ bid: state.bookId, sid: state.secId });
+      showToast("Bölmə bərkidildi");
+    }
+    sSet("sisaz_pin_secs", JSON.stringify(state.pinnedSecs));
+    updateCounts();
+    syncReaderButtons();
+  });
+
+  function currentSectionShareText(){
+    var b = BOOK_MAP[state.bookId];
+    var s = b && b.secMap[state.secId];
+    if(!b || !s) return "";
+    var bodyTxt = Array.from(document.getElementById("secBody").querySelectorAll("p, h3"))
+      .map(function(el){
+        var clone = el.cloneNode(true);
+        clone.querySelectorAll(".p-tools").forEach(function(t){ t.remove(); });
+        return (clone.textContent || "").replace(/\s+/g," ").trim();
+      }).filter(Boolean).join("\n\n");
+    var link = b.id === "qa" ? ("https://www.sistani.org/azari/qa/" + s.id + "/") : ("https://www.sistani.org/azari/book/" + b.id + "/" + s.id + "/");
+    return s.t + "\n" + b.t + "\n\n" + bodyTxt + "\n\n" + link;
+  }
+
+  document.getElementById("copySecBtn").addEventListener("click", function(){
+    var txt = currentSectionShareText();
+    if(txt) copyText(txt);
+  });
+  document.getElementById("shareSecBtn").addEventListener("click", function(){
+    var b = BOOK_MAP[state.bookId], s = b && b.secMap[state.secId];
+    if(!b || !s) return;
+    shareText(s.t + " — " + b.t, currentSectionShareText());
+  });
+
+  /* ===== Full-Text Search ===== */
+  var searchBookList = document.getElementById("searchBookList");
+  var searchSelectAll = document.getElementById("searchSelectAll");
+  var searchSelectedCount = document.getElementById("searchSelectedCount");
+  var bookFilterWrap = document.getElementById("bookFilterWrap");
+  var bookFilterToggle = document.getElementById("bookFilterToggle");
+  var bookFilterChevron = document.getElementById("bookFilterChevron");
+  var SEARCH_BOOKS_KEY = "sistani_az_search_books";
+
+  var savedBookIds = null;
+  try{
+    var rawSB = localStorage.getItem(SEARCH_BOOKS_KEY);
+    if(rawSB) savedBookIds = JSON.parse(rawSB);
+  }catch(e){}
+  var selectedBookIds = {};
+  BOOKS.forEach(function(b){
+    selectedBookIds[b.id] = Array.isArray(savedBookIds) ? (savedBookIds.indexOf(b.id) !== -1) : true;
+  });
+
+  function syncBookFilterUI(){
+    var total = BOOKS.length;
+    var cnt = 0;
+    BOOKS.forEach(function(b){ if(selectedBookIds[b.id]) cnt++; });
+    if(searchSelectedCount) searchSelectedCount.textContent = cnt + "/" + total;
+    if(searchSelectAll){
+      searchSelectAll.checked = (cnt === total);
+      searchSelectAll.indeterminate = (cnt > 0 && cnt < total);
+    }
+    try{
+      localStorage.setItem(SEARCH_BOOKS_KEY, JSON.stringify(Object.keys(selectedBookIds).filter(function(k){ return selectedBookIds[k]; })));
+    }catch(e){}
+  }
+
+  if(searchBookList){
+    BOOKS.forEach(function(b){
+      var lbl = document.createElement("label");
+      lbl.className = "book-filter-item";
+      var sp = document.createElement("span");
+      sp.textContent = b.t;
+      var chk = document.createElement("input");
+      chk.type = "checkbox";
+      chk.value = b.id;
+      chk.checked = !!selectedBookIds[b.id];
+      chk.addEventListener("change", function(){
+        selectedBookIds[b.id] = chk.checked;
+        syncBookFilterUI();
+        runSearch();
+      });
+      lbl.appendChild(sp);
+      lbl.appendChild(chk);
+      searchBookList.appendChild(lbl);
+    });
+  }
+  syncBookFilterUI();
+
+  if(searchSelectAll){
+    searchSelectAll.addEventListener("change", function(){
+      var val = searchSelectAll.checked;
+      BOOKS.forEach(function(b){ selectedBookIds[b.id] = val; });
+      searchBookList.querySelectorAll('input[type="checkbox"]').forEach(function(c){ c.checked = val; });
+      syncBookFilterUI();
+      runSearch();
+    });
+  }
+  if(bookFilterToggle){
+    bookFilterToggle.addEventListener("click", function(){
+      bookFilterWrap.classList.toggle("collapsed");
+      if(bookFilterChevron) bookFilterChevron.textContent = bookFilterWrap.classList.contains("collapsed") ? "▸" : "▾";
+    });
+  }
+
+  var searchIndexByBook = {};
+  var htmlEntMap = { "&nbsp;": " ", "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&laquo;": "«", "&raquo;": "»" };
+  function stripHtmlFast(h){
+    return h
+      .replace(/<[^>]+>/g, "")
+      .replace(/&(?:nbsp|amp|lt|gt|quot|#39|laquo|raquo);/g, function(m){ return htmlEntMap[m] || m; })
+      .replace(/&#(\d+);/g, function(_, n){ return String.fromCharCode(parseInt(n, 10)); })
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  function getBookSearchIndex(b){
+    if(searchIndexByBook[b.id]) return searchIndexByBook[b.id];
+    var arr = [];
+    var pRe = /<p\b[^>]*>([\s\S]*?)<\/p>/gi;
+    b.s.forEach(function(s){
+      var m, pIdx = 0;
+      pRe.lastIndex = 0;
+      while((m = pRe.exec(s.b)) !== null){
+        var raw = stripHtmlFast(m[1]);
+        if(raw.length >= 2){
+          arr.push({
+            bid: b.id,
+            bTitle: b.t,
+            sid: s.id,
+            sTitle: s.t,
+            pIdx: pIdx,
+            raw: raw,
+            norm: normAr(raw)
+          });
+        }
+        pIdx++;
+      }
+    });
+    searchIndexByBook[b.id] = arr;
+    return arr;
+  }
+
+  var searchInput = document.getElementById("searchInput");
+  var searchMeta = document.getElementById("searchMeta");
+  var searchResults = document.getElementById("searchResults");
+  var searchDeb = null;
+  var returnToSearch = false;
+  var searchScrollTop = 0;
+
+  function reopenSearchSheet(){
+    returnToSearch = false;
+    closeModals(false);
+    searchSheet.classList.add("open"); searchSheet.setAttribute("aria-hidden","false");
+    backdrop.classList.add("open"); document.body.classList.add("modal-lock");
+    pushModalHistory();
+    setTimeout(function(){ searchResults.scrollTop = searchScrollTop; }, 0);
+  }
+
+  function runSearch(){
+    var qRaw = searchInput.value.trim();
+    var q = normAr(qRaw);
+    searchResults.innerHTML = "";
+    if(q.length < 2){
+      searchMeta.textContent = "Axtarış üçün ən azı 2 hərf daxil edin.";
+      return;
+    }
+    var activeCount = 0;
+    BOOKS.forEach(function(b){ if(selectedBookIds[b.id]) activeCount++; });
+    if(activeCount === 0){
+      searchMeta.textContent = "Axtarış üçün ən azı bir kitab seçin.";
+      return;
+    }
+    var mySeq = ++_searchSeq;
+    var needIds = [];
+    BOOKS.forEach(function(b){ if(selectedBookIds[b.id] && !b._loaded) needIds.push(b.id); });
+    if(needIds.length){
+      searchMeta.textContent = "Axtarış hazırlanır...";
+      ensureBooksLoaded(needIds, function(cur, tot){
+        if(mySeq === _searchSeq) searchMeta.textContent = "Axtarış hazırlanır... (" + cur + "/" + tot + ")";
+      }, function(){
+        if(mySeq === _searchSeq) runSearch();
+      });
+      return;
+    }
+    var terms = q.split(/\s+/).filter(Boolean);
+    var hits = [];
+    var termHits = [];
+    BOOKS.forEach(function(b){
+      if(!selectedBookIds[b.id]) return;
+      var idx = getBookSearchIndex(b);
+      for(var i=0;i<idx.length;i++){
+        var pos = idx[i].norm.indexOf(q);
+        if(pos >= 0){
+          hits.push({ item: idx[i], pos: pos, matchLen: q.length });
+        } else if(terms.length > 1){
+          var allOk = true;
+          for(var t=0;t<terms.length;t++){
+            if(idx[i].norm.indexOf(terms[t]) === -1){ allOk = false; break; }
+          }
+          if(allOk){
+            termHits.push({ item: idx[i], pos: idx[i].norm.indexOf(terms[0]), matchLen: terms[0].length });
+          }
+        }
+      }
+    });
+    if(termHits.length) hits = hits.concat(termHits);
+    if(!hits.length){
+      searchMeta.textContent = "Heç nə tapılmadı.";
+      return;
+    }
+    var maxShow = Math.min(hits.length, 100);
+    searchMeta.textContent = "Tapıldı: " + hits.length + (hits.length > 100 ? " (ilk 100 göstərilir)" : "");
+    var frag = document.createDocumentFragment();
+    for(var j=0;j<maxShow;j++){
+      (function(h){
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sr-card";
+        var raw = h.item.raw;
+        var nm = normMap(raw);
+        var origPos = nm.map[h.pos] || 0;
+        var mLen = h.matchLen || q.length;
+        var origEnd = (nm.map[h.pos + mLen - 1] !== undefined) ? (nm.map[h.pos + mLen - 1] + 1) : (origPos + mLen);
+        while(origEnd < raw.length && isArMark(raw.charCodeAt(origEnd))) origEnd++;
+        var start = Math.max(0, origPos - 45);
+        var end = Math.min(raw.length, origEnd + 95);
+        var before = escHtml((start>0?"…":"") + raw.slice(start, origPos));
+        var hitTxt = escHtml(raw.slice(origPos, origEnd));
+        var after = escHtml(raw.slice(origEnd, end) + (end<raw.length?"…":""));
+        btn.innerHTML =
+          '<div class="sr-path">' + escHtml(h.item.bTitle) + ' › ' + escHtml(h.item.sTitle) + '</div>' +
+          '<div class="sr-snip">' + before + '<mark>' + hitTxt + '</mark>' + after + '</div>';
+        btn.addEventListener("click", function(){
+          searchScrollTop = searchResults.scrollTop;
+          returnToSearch = true;
+          closeModals();
+          openSection(h.item.bid, h.item.sid, h.item.pIdx, 0, true, qRaw);
+        });
+        frag.appendChild(btn);
+      })(hits[j]);
+    }
+    searchResults.appendChild(frag);
+  }
+
+  var searchClearBtn = document.getElementById("searchClearBtn");
+  function syncSearchClear(){
+    if(searchClearBtn) searchClearBtn.hidden = !searchInput.value;
+  }
+  function setBookFilterCollapsed(col){
+    if(!bookFilterWrap) return;
+    bookFilterWrap.classList.toggle("collapsed", !!col);
+    if(bookFilterChevron) bookFilterChevron.textContent = col ? "▸" : "▾";
+  }
+  document.getElementById("searchBtn").addEventListener("click", function(){
+    returnToSearch = false;
+    closeModals(false);
+    requestAnimationFrame(function(){
+      searchSheet.classList.add("open"); searchSheet.setAttribute("aria-hidden","false");
+      backdrop.classList.add("open"); document.body.classList.add("modal-lock");
+    });
+    pushModalHistory();
+    syncSearchClear();
+    setBookFilterCollapsed(!!searchInput.value.trim());
+    setTimeout(function(){ if(searchSheet.classList.contains("open")) searchInput.focus(); }, 460);
+  });
+  document.getElementById("searchClose").addEventListener("click", closeModals);
+  searchInput.addEventListener("input", function(){
+    syncSearchClear();
+    setBookFilterCollapsed(!!searchInput.value.trim());
+    clearTimeout(searchDeb);
+    searchDeb = setTimeout(runSearch, 180);
+  });
+  if(searchClearBtn){
+    searchClearBtn.addEventListener("click", function(){
+      clearTimeout(searchDeb);
+      searchInput.value = "";
+      syncSearchClear();
+      setBookFilterCollapsed(false);
+      runSearch();
+    });
+  }
+
+  /* ===== Scroll Progress & Back-to-top ===== */
+  var progressBar = document.getElementById("progressBar");
+  var toTop = document.getElementById("toTop");
+  var scrollDeb = null;
+  window.addEventListener("scroll", function(){
+    var y = window.scrollY || document.documentElement.scrollTop;
+    toTop.classList.toggle("show", y > 500);
+    if(state.view === "reader"){
+      var maxY = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = maxY > 0 ? Math.min(100, Math.max(0, (y / maxY) * 100)) : 0;
+      progressBar.style.width = pct.toFixed(1) + "%";
+      clearTimeout(scrollDeb);
+      scrollDeb = setTimeout(function(){
+        state.lastRead = { bid: state.bookId, sid: state.secId, y: Math.round(y) };
+        sSet("sisaz_last_read", JSON.stringify(state.lastRead));
+        var hid = String(state.bookId) + ":" + String(state.secId);
+        var hitem = state.readHistory.find(function(x){ return x.id === hid; });
+        if(hitem){ hitem.y = Math.round(y); sSet("sisaz_read_history", JSON.stringify(state.readHistory)); }
+      }, 450);
+    }
+  }, { passive: true });
+  toTop.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  /* ===== Init & Hash Routing ===== */
+  applyTheme(sGet("sisaz_theme", "auto"), false);
+  applySize(sGet("sisaz_size", "19"), false);
+  applyLh(sGet("sisaz_lh", "1.9"), false);
+  applyFont(sGet("sisaz_font", "system"), false);
+  applyWidth(sGet("sisaz_width", "normal"), false);
+  applyAlign(sGet("sisaz_align", "left"), false);
+  applyTashkeel(sGet("sisaz_tashkeel", "1") !== "0", false, false);
+  applyReduceMotion(sGet("sisaz_rm", "0") === "1", false);
+
+  window.appGoBack = function(){
+    if(hasOpenModal()){
+      closeModals(false);
+      return true;
+    }
+    if(returnToSearch){
+      if(state.navStack.length > 0) state.navStack.pop();
+      reopenSearchSheet();
+      return true;
+    }
+    if(state.navStack.length > 0){
+      var prev = state.navStack.pop();
+      if(prev.view === "library"){
+        showLibrary(true);
+      } else {
+        openSection(prev.bid, prev.sid, null, prev.y || 0, false);
+      }
+      return true;
+    }
+    if(state.view === "reader"){
+      showLibrary(true);
+      return true;
+    }
+    return false;
+  };
+
+  var lastFnOriginEl = null;
+  var lastFnScrollY = null;
+
+  document.addEventListener("click", function(e){
+    var fnLink = e.target.closest(".fn-ref-link, a[href^=\"#_ftn\"]");
+    if(fnLink){
+      e.preventDefault();
+      lastFnOriginEl = fnLink;
+      lastFnScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+      var num = fnLink.getAttribute("data-fn-num");
+      if(!num){
+        var hm = (fnLink.getAttribute("href") || "").match(/\d+/);
+        if(hm) num = hm[0];
+      }
+      var target = (num && document.getElementById("fn_item_" + num)) ||
+        document.getElementById((fnLink.getAttribute("href") || "").slice(1)) ||
+        document.querySelector('[name="' + (fnLink.getAttribute("href") || "").slice(1) + '"]');
+      if(target){
+        document.querySelectorAll(".fn-entry.fn-hl").forEach(function(x){ x.classList.remove("fn-hl"); });
+        target.classList.add("fn-hl");
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      return;
+    }
+    var backBtn = e.target.closest(".fn-back-btn");
+    if(backBtn){
+      e.preventDefault();
+      var bNum = backBtn.getAttribute("data-fn-back");
+      var origin = (lastFnOriginEl && document.body.contains(lastFnOriginEl)) ? lastFnOriginEl : document.getElementById("fn_ref_" + bNum);
+      if(origin){
+        origin.scrollIntoView({ behavior: "smooth", block: "center" });
+        origin.classList.add("fn-ref-flash");
+        setTimeout(function(){ origin.classList.remove("fn-ref-flash"); }, 1500);
+      } else if(lastFnScrollY !== null){
+        window.scrollTo({ top: lastFnScrollY, behavior: "smooth" });
+      }
+    }
+  });
+
+  /* ===== Selection Copy with Source Text-Fragment Link ===== */
+  try{
+    var selCopyBar = document.getElementById("selCopyBar");
+    var secBodyEl = document.getElementById("secBody");
+    var lastSelText = "";
+    var lastSelCard = null;
+    var selTimer = null;
+    var touchingBar = false;
+
+    var updateSelBar = function(){
+      if(touchingBar) return;
+      if(!selCopyBar || !secBodyEl) return;
+      if(state.view !== "reader"){ selCopyBar.hidden = true; return; }
+      var sel = window.getSelection ? window.getSelection() : null;
+      var txt = sel ? sel.toString().trim() : "";
+      var anchor = sel ? sel.anchorNode : null;
+      var anchorEl = anchor ? (anchor.nodeType === 1 ? anchor : anchor.parentElement) : null;
+      if(txt.length >= 2 && anchorEl && secBodyEl.contains(anchorEl) && !(anchorEl.closest && anchorEl.closest(".p-tools"))){
+        lastSelText = txt;
+        lastSelCard = anchorEl.closest ? anchorEl.closest(".masala-card") : null;
+        selCopyBar.hidden = false;
+      } else {
+        selCopyBar.hidden = true;
+      }
+    };
+    document.addEventListener("selectionchange", function(){
+      clearTimeout(selTimer);
+      selTimer = setTimeout(updateSelBar, 60);
+    });
+
+    var formatSelectionWithSource = function(){
+      var b = BOOK_MAP[state.bookId];
+      var s = b && b.secMap[state.secId];
+      var baseUrl = getBaseSourceUrl(state.bookId, state.secId, lastSelCard);
+      var url = buildTextFragmentUrl(baseUrl, lastSelText, secBodyEl ? (secBodyEl.textContent || "") : "");
+      var srcLine = (b && s) ? ("\n\nMənbə: " + b.t + " › " + s.t + "\n\n" + url) : ("\n\n" + url);
+      return lastSelText + srcLine;
+    };
+
+    ["selCopyPlain", "selCopySrc", "selShareSrc"].forEach(function(id){
+      var btn = document.getElementById(id);
+      if(!btn) return;
+      btn.addEventListener("mousedown", function(e){ e.preventDefault(); });
+      btn.addEventListener("touchstart", function(e){
+        touchingBar = true;
+        e.stopPropagation();
+        setTimeout(function(){ touchingBar = false; }, 450);
+      }, { passive: true });
+    });
+    var bPlain = document.getElementById("selCopyPlain");
+    var bSrc = document.getElementById("selCopySrc");
+    var bShare = document.getElementById("selShareSrc");
+    if(bPlain) bPlain.addEventListener("click", function(){
+      if(!lastSelText) return;
+      copyText(lastSelText);
+      if(selCopyBar) selCopyBar.hidden = true;
+    });
+    if(bSrc) bSrc.addEventListener("click", function(){
+      if(!lastSelText) return;
+      copyText(formatSelectionWithSource());
+      if(selCopyBar) selCopyBar.hidden = true;
+    });
+    if(bShare) bShare.addEventListener("click", function(){
+      if(!lastSelText) return;
+      var b = BOOK_MAP[state.bookId];
+      var s = b && b.secMap[state.secId];
+      shareText(s ? s.t : "Fətva kitabları", formatSelectionWithSource());
+      if(selCopyBar) selCopyBar.hidden = true;
+    });
+  }catch(e){}
+
+  window.addEventListener("popstate", function(){
+    if(ignoreNextPop){ ignoreNextPop = false; return; }
+    if(hasOpenModal()){
+      closeModals(true);
+      return;
+    }
+    var h = location.hash || "";
+    var bm = h.match(/book=([a-z0-9]+)&sec=(\d+)/);
+    if(bm && BOOK_MAP[bm[1]] && BOOK_MAP[bm[1]].secMap[bm[2]]){
+      openSection(bm[1], bm[2], null, 0, false);
+    } else if(state.view !== "library"){
+      showLibrary(false);
+    }
+  });
+
+  try{
+    var h = location.hash || "";
+    var bm = h.match(/book=([a-z0-9]+)&sec=(\d+)/);
+    if(bm && BOOK_MAP[bm[1]] && BOOK_MAP[bm[1]].secMap[bm[2]]){
+      openSection(bm[1], bm[2], null, 0, false);
+    } else {
+      showLibrary(false);
+    }
+  }catch(initErr){
+    var g = document.getElementById("allBooksGrid");
+    if(g) g.textContent = "JS xətası: " + (initErr && initErr.message ? initErr.message : String(initErr));
+  }
+})();
+</script>
+</body>
+</html>
