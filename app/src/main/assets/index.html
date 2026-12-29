@@ -406,6 +406,27 @@ mark.search-hit.primary{
   appearance:none;border:0;background:var(--ac);color:#fff;border-radius:7px;
   padding:.3rem .65rem;font:600 .78rem/1.2 system-ui,sans-serif;cursor:pointer;
 }
+.hit-nav-bar{
+  position:fixed;left:16px;bottom:calc(18px + env(safe-area-inset-bottom, 0px));z-index:26;
+  display:none;align-items:center;gap:6px;padding:5px 8px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line);
+  box-shadow:0 8px 24px rgba(0,0,0,.32);direction:ltr;
+}
+.hit-nav-bar.show{display:flex}
+.hit-nav-btn{
+  appearance:none;border:0;background:var(--ac-soft);color:var(--fg);
+  width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  font:700 1rem/1 system-ui,sans-serif;cursor:pointer;
+}
+.hit-nav-btn:active{transform:scale(.93)}
+.hit-nav-cnt{
+  font:600 .8rem/1 system-ui,sans-serif;color:var(--fg);min-width:44px;text-align:center;
+}
+.hit-nav-close{
+  appearance:none;border:0;background:transparent;color:var(--mut);
+  width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  font:700 .9rem/1 system-ui,sans-serif;cursor:pointer;
+}
 .reader-body h3{color:var(--ac);font-size:1.15em;margin:1.3em 0 .45em;line-height:1.45}
 .reader-body .c{text-align:center}
 .masala-tag{color:var(--ac);font-weight:700}
@@ -987,6 +1008,12 @@ mark.search-hit.primary{
 <button type="button" class="to-top" id="toTop" aria-label="Yuxarı">
   <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </button>
+<div class="hit-nav-bar" id="hitNavBar" aria-label="Nəticələr arası keçid">
+  <button type="button" class="hit-nav-btn" id="hitPrevBtn" aria-label="Əvvəlki nəticə">‹</button>
+  <span class="hit-nav-cnt" id="hitNavCnt">0/0</span>
+  <button type="button" class="hit-nav-btn" id="hitNextBtn" aria-label="Növbəti nəticə">›</button>
+  <button type="button" class="hit-nav-close" id="hitNavClose" aria-label="Vurğunu sil">✕</button>
+</div>
 <div class="sel-copy-bar" id="selCopyBar" hidden>
   <button type="button" class="sel-copy-btn" id="selCopyPlain"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Kopyala</button>
   <button type="button" class="sel-copy-btn primary" id="selCopySrc"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Mənbə ilə</button>
@@ -1096,17 +1123,51 @@ window.onerror = function(msg, url, line){
   function isArMark(code){
     return (code >= 0x064B && code <= 0x065F) || code === 0x0670 || (code >= 0x06D6 && code <= 0x06ED);
   }
-  function highlightTextNode(node, qNorm, isPrimaryTarget){
+  function highlightTextNode(node, qNorm, terms, isPrimaryTarget){
     var txt = node.nodeValue;
     var nm = normMap(txt);
-    if(!nm.norm || nm.norm.indexOf(qNorm) < 0) return null;
+    if(!nm.norm) return null;
+    var ranges = [];
+    if(qNorm && nm.norm.indexOf(qNorm) >= 0){
+      var sf = 0;
+      while(true){
+        var pos = nm.norm.indexOf(qNorm, sf);
+        if(pos < 0) break;
+        ranges.push({ s: pos, e: pos + qNorm.length });
+        sf = pos + qNorm.length;
+      }
+    } else if(terms && terms.length > 1){
+      for(var t=0; t<terms.length; t++){
+        var term = terms[t];
+        if(!term || term.length < 2) continue;
+        var sft = 0;
+        while(true){
+          var pt = nm.norm.indexOf(term, sft);
+          if(pt < 0) break;
+          ranges.push({ s: pt, e: pt + term.length });
+          sft = pt + term.length;
+        }
+      }
+      if(ranges.length > 1){
+        ranges.sort(function(a,b){ return a.s !== b.s ? a.s - b.s : b.e - a.e; });
+        var merged = [ranges[0]];
+        for(var r=1; r<ranges.length; r++){
+          var prev = merged[merged.length - 1];
+          if(ranges[r].s < prev.e){
+            if(ranges[r].e > prev.e) prev.e = ranges[r].e;
+          } else {
+            merged.push(ranges[r]);
+          }
+        }
+        ranges = merged;
+      }
+    }
+    if(!ranges.length) return null;
     var frag = document.createDocumentFragment();
-    var cursor = 0, searchFrom = 0, firstMark = null;
-    while(true){
-      var pos = nm.norm.indexOf(qNorm, searchFrom);
-      if(pos < 0) break;
-      var origStart = nm.map[pos];
-      var origEnd = nm.map[pos + qNorm.length - 1] + 1;
+    var cursor = 0, firstMark = null;
+    for(var k=0; k<ranges.length; k++){
+      var origStart = nm.map[ranges[k].s];
+      var origEnd = nm.map[ranges[k].e - 1] + 1;
       while(origEnd < txt.length && isArMark(txt.charCodeAt(origEnd))) origEnd++;
       if(origStart > cursor) frag.appendChild(document.createTextNode(txt.slice(cursor, origStart)));
       var mk = document.createElement("mark");
@@ -1115,7 +1176,6 @@ window.onerror = function(msg, url, line){
       if(!firstMark) firstMark = mk;
       frag.appendChild(mk);
       cursor = origEnd;
-      searchFrom = pos + qNorm.length;
     }
     if(cursor < txt.length) frag.appendChild(document.createTextNode(txt.slice(cursor)));
     return { frag: frag, firstMark: firstMark };
@@ -1872,9 +1932,18 @@ window.onerror = function(msg, url, line){
 
     var clearBar = document.getElementById("clearHitsBar");
     clearBar.classList.remove("show");
+    var hitNavBar = document.getElementById("hitNavBar");
+    if(hitNavBar) hitNavBar.classList.remove("show");
 
     var secBody = document.getElementById("secBody");
     secBody.innerHTML = showTashkeel ? s.b : stripTashkeel(s.b);
+
+    // Index all paragraphs BEFORE relocating subheadings so data-pidx matches search index
+    var paras = secBody.querySelectorAll("p");
+    paras.forEach(function(p, idx){
+      p.setAttribute("data-pidx", String(idx));
+      if((p.textContent || "").trim().length < 75) p.classList.add("short-p");
+    });
 
     // Move trailing section subheadings from the end of a masala-card into the top of the next masala-card
     var allCards = Array.from(secBody.querySelectorAll(".masala-card"));
@@ -1908,13 +1977,6 @@ window.onerror = function(msg, url, line){
         });
       }
     }
-
-    // Index all paragraphs for search/bookmark anchoring, and attach tools to each full masala-card
-    var paras = secBody.querySelectorAll("p");
-    paras.forEach(function(p, idx){
-      p.setAttribute("data-pidx", String(idx));
-      if((p.textContent || "").trim().length < 75) p.classList.add("short-p");
-    });
 
     secBody.querySelectorAll(".masala-card").forEach(function(card){
       var firstP = card.querySelector("p");
@@ -2126,6 +2188,7 @@ window.onerror = function(msg, url, line){
 
     if(highlightQuery){
       var qNorm = normAr(highlightQuery);
+      var qTerms = qNorm.split(/\s+/).filter(function(t){ return t.length >= 2; });
       if(qNorm.length >= 2){
         var walker = document.createTreeWalker(secBody, NodeFilter.SHOW_TEXT, null);
         var textNodes = [];
@@ -2134,13 +2197,15 @@ window.onerror = function(msg, url, line){
           if(tn.parentElement && !tn.parentElement.closest(".p-tools")) textNodes.push(tn);
         }
         var firstPrimaryEl = null;
+        var firstAnyHitEl = null;
         var hitCount = 0;
         textNodes.forEach(function(node){
           var pParent = node.parentElement ? node.parentElement.closest("p[data-pidx]") : null;
           var isTargetP = pParent && String(targetPIdx) === pParent.getAttribute("data-pidx");
-          var res = highlightTextNode(node, qNorm, isTargetP && !firstPrimaryEl);
+          var res = highlightTextNode(node, qNorm, qTerms, isTargetP && !firstPrimaryEl);
           if(res){
             hitCount += res.frag.querySelectorAll("mark.search-hit").length;
+            if(!firstAnyHitEl && res.firstMark) firstAnyHitEl = res.firstMark;
             if(isTargetP && !firstPrimaryEl && res.firstMark) firstPrimaryEl = res.firstMark;
             node.parentNode.replaceChild(res.frag, node);
           }
@@ -2148,11 +2213,15 @@ window.onerror = function(msg, url, line){
         if(hitCount > 0){
           document.getElementById("clearHitsLbl").textContent = "Vurğulandı: «" + highlightQuery + "» (" + hitCount + ")";
           clearBar.classList.add("show");
+          initHitNavigator(firstPrimaryEl || firstAnyHitEl);
         }
-        if(firstPrimaryEl){
-          setTimeout(function(){
-            firstPrimaryEl.scrollIntoView({ behavior: "auto", block: "center" });
-          }, 30);
+        var scrollTarget = firstPrimaryEl || (targetPIdx !== null && targetPIdx !== undefined ? secBody.querySelector('p[data-pidx="' + targetPIdx + '"]') : null) || firstAnyHitEl;
+        if(scrollTarget){
+          var doScrollHit = function(){
+            try{ scrollTarget.scrollIntoView({ behavior: "auto", block: "center" }); }catch(e){}
+          };
+          requestAnimationFrame(function(){ requestAnimationFrame(doScrollHit); });
+          setTimeout(doScrollHit, 120);
           return;
         }
       }
@@ -2161,24 +2230,60 @@ window.onerror = function(msg, url, line){
     if(targetPIdx !== null && targetPIdx !== undefined){
       var pEl = secBody.querySelector('p[data-pidx="' + targetPIdx + '"]');
       if(pEl){
-        setTimeout(function(){
-          pEl.scrollIntoView({ behavior: "auto", block: "center" });
+        var doScrollP = function(){
+          try{ pEl.scrollIntoView({ behavior: "auto", block: "center" }); }catch(e){}
           pEl.classList.add("hit-flash");
           setTimeout(function(){ pEl.classList.remove("hit-flash"); }, 1600);
-        }, 30);
+        };
+        requestAnimationFrame(function(){ requestAnimationFrame(doScrollP); });
+        setTimeout(doScrollP, 120);
         return;
       }
     }
     window.scrollTo(0, scrollYVal || 0);
   }
 
-  document.getElementById("clearHitsBtn").addEventListener("click", function(){
+  var _hitEls = [];
+  var _hitIdx = 0;
+  function focusHitAt(idx){
+    if(!_hitEls.length) return;
+    _hitIdx = ((idx % _hitEls.length) + _hitEls.length) % _hitEls.length;
+    for(var i=0;i<_hitEls.length;i++){
+      _hitEls[i].classList.toggle("primary", i === _hitIdx);
+    }
+    var el = _hitEls[_hitIdx];
+    var cnt = document.getElementById("hitNavCnt");
+    if(cnt) cnt.textContent = (_hitIdx + 1) + "/" + _hitEls.length;
+    try{ el.scrollIntoView({ behavior: "smooth", block: "center" }); }catch(e){}
+  }
+  function initHitNavigator(initialEl){
+    _hitEls = Array.prototype.slice.call(document.querySelectorAll("#secBody mark.search-hit"));
+    var bar = document.getElementById("hitNavBar");
+    if(!_hitEls.length || !bar){ if(bar) bar.classList.remove("show"); return; }
+    var startIdx = initialEl ? _hitEls.indexOf(initialEl) : 0;
+    if(startIdx < 0) startIdx = 0;
+    _hitIdx = startIdx;
+    for(var i=0;i<_hitEls.length;i++){
+      _hitEls[i].classList.toggle("primary", i === _hitIdx);
+    }
+    document.getElementById("hitNavCnt").textContent = (_hitIdx + 1) + "/" + _hitEls.length;
+    bar.classList.add("show");
+  }
+  function clearAllSearchHits(){
     document.querySelectorAll("#secBody mark.search-hit").forEach(function(mk){
       mk.replaceWith(document.createTextNode(mk.textContent));
     });
     document.getElementById("secBody").normalize();
     document.getElementById("clearHitsBar").classList.remove("show");
-  });
+    var bar = document.getElementById("hitNavBar");
+    if(bar) bar.classList.remove("show");
+    _hitEls = [];
+    _hitIdx = 0;
+  }
+  document.getElementById("clearHitsBtn").addEventListener("click", clearAllSearchHits);
+  document.getElementById("hitNavClose").addEventListener("click", clearAllSearchHits);
+  document.getElementById("hitPrevBtn").addEventListener("click", function(){ focusHitAt(_hitIdx - 1); });
+  document.getElementById("hitNextBtn").addEventListener("click", function(){ focusHitAt(_hitIdx + 1); });
 
   function renderBookToc(b, activeSid){
     document.getElementById("drawerBookTitle").textContent = b.t;
