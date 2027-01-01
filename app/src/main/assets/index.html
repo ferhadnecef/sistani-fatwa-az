@@ -2256,7 +2256,7 @@ window.onerror = function(msg, url, line){
     var el = _hitEls[_hitIdx];
     var cnt = document.getElementById("hitNavCnt");
     if(cnt) cnt.textContent = (_hitIdx + 1) + "/" + _hitEls.length;
-    try{ el.scrollIntoView({ behavior: "smooth", block: "center" }); }catch(e){}
+    scrollToElExact(el);
   }
   function initHitNavigator(initialEl){
     _hitEls = Array.prototype.slice.call(document.querySelectorAll("#secBody mark.search-hit"));
