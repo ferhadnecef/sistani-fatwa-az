@@ -1891,6 +1891,8 @@ window.onerror = function(msg, url, line){
   }
 
   function openSection(bid, sid, targetPIdx, scrollYVal, pushHash, highlightQuery){
+    lastFnOriginEl = null;
+    lastFnScrollY = null;
     var selBarEl = document.getElementById("selCopyBar");
     if(selBarEl) selBarEl.hidden = true;
     var b = BOOK_MAP[bid];
@@ -2708,6 +2710,9 @@ window.onerror = function(msg, url, line){
       closeModals(false);
       return true;
     }
+    if(state.view === "reader" && returnFromFootnote()){
+      return true;
+    }
     if(returnToSearch){
       if(state.navStack.length > 0) state.navStack.pop();
       reopenSearchSheet();
@@ -2740,6 +2745,25 @@ window.onerror = function(msg, url, line){
     });
   }
 
+  function returnFromFootnote(fallbackNum){
+    var origin = (lastFnOriginEl && document.body.contains(lastFnOriginEl))
+      ? lastFnOriginEl
+      : (fallbackNum ? document.getElementById("fn_ref_" + fallbackNum) : null);
+    var savedY = lastFnScrollY;
+    if(!origin && savedY === null) return false;
+    lastFnOriginEl = null;
+    lastFnScrollY = null;
+    document.querySelectorAll(".fn-entry.fn-hl").forEach(function(x){ x.classList.remove("fn-hl"); });
+    if(origin){
+      scrollToElExact(origin);
+      origin.classList.add("fn-ref-flash");
+      setTimeout(function(){ origin.classList.remove("fn-ref-flash"); }, 1500);
+    } else {
+      window.scrollTo({ top: savedY, behavior: "auto" });
+    }
+    return true;
+  }
+
   document.addEventListener("click", function(e){
     var fnLink = e.target.closest(".fn-ref-link, a[href^=\"#_ftn\"]");
     if(fnLink){
@@ -2764,15 +2788,7 @@ window.onerror = function(msg, url, line){
     var backBtn = e.target.closest(".fn-back-btn");
     if(backBtn){
       e.preventDefault();
-      var bNum = backBtn.getAttribute("data-fn-back");
-      var origin = (lastFnOriginEl && document.body.contains(lastFnOriginEl)) ? lastFnOriginEl : document.getElementById("fn_ref_" + bNum);
-      if(origin){
-        scrollToElExact(origin);
-        origin.classList.add("fn-ref-flash");
-        setTimeout(function(){ origin.classList.remove("fn-ref-flash"); }, 1500);
-      } else if(lastFnScrollY !== null){
-        window.scrollTo({ top: lastFnScrollY, behavior: "auto" });
-      }
+      returnFromFootnote(backBtn.getAttribute("data-fn-back"));
     }
   });
 
