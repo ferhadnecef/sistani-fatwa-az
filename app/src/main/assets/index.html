@@ -2732,6 +2732,14 @@ window.onerror = function(msg, url, line){
   var lastFnOriginEl = null;
   var lastFnScrollY = null;
 
+  function scrollToElExact(el){
+    if(!el) return;
+    try{ el.scrollIntoView({ behavior: "auto", block: "center" }); }catch(e){}
+    requestAnimationFrame(function(){
+      try{ el.scrollIntoView({ behavior: "auto", block: "center" }); }catch(e){}
+    });
+  }
+
   document.addEventListener("click", function(e){
     var fnLink = e.target.closest(".fn-ref-link, a[href^=\"#_ftn\"]");
     if(fnLink){
@@ -2749,7 +2757,7 @@ window.onerror = function(msg, url, line){
       if(target){
         document.querySelectorAll(".fn-entry.fn-hl").forEach(function(x){ x.classList.remove("fn-hl"); });
         target.classList.add("fn-hl");
-        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        scrollToElExact(target);
       }
       return;
     }
@@ -2759,11 +2767,11 @@ window.onerror = function(msg, url, line){
       var bNum = backBtn.getAttribute("data-fn-back");
       var origin = (lastFnOriginEl && document.body.contains(lastFnOriginEl)) ? lastFnOriginEl : document.getElementById("fn_ref_" + bNum);
       if(origin){
-        origin.scrollIntoView({ behavior: "smooth", block: "center" });
+        scrollToElExact(origin);
         origin.classList.add("fn-ref-flash");
         setTimeout(function(){ origin.classList.remove("fn-ref-flash"); }, 1500);
       } else if(lastFnScrollY !== null){
-        window.scrollTo({ top: lastFnScrollY, behavior: "smooth" });
+        window.scrollTo({ top: lastFnScrollY, behavior: "auto" });
       }
     }
   });
